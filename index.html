@@ -23,6 +23,27 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 .list{font-size:13px;line-height:1.8;color:var(--muted);margin-top:10px}
 .footer{font-size:12px;line-height:1.6;color:var(--muted);margin:20px 0}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
+
+.camera-wall{margin:18px 0 28px}
+.wall-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.wall-head h2{font-size:20px;margin:0}
+.wall-controls{display:flex;gap:8px;flex-wrap:wrap}
+.wall-controls button,.camera-card button{border:1px solid #35445a;background:#1a2636;color:#eef3fa;border-radius:8px;padding:9px 12px;font-weight:650;cursor:pointer}
+.wall-controls button:hover,.camera-card button:hover{background:#26364b}
+.wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.camera-card{min-width:0;background:#0d131d;border:1px solid #273244;border-radius:12px;overflow:hidden;position:relative}
+.camera-card.active{border-color:#4ade80;box-shadow:0 0 0 1px #4ade8030}
+.camera-title{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:#121c29}
+.camera-title strong{font-size:14px}.camera-title span{font-size:11px;color:#9fb0c5}
+.camera-frame{position:relative;aspect-ratio:16/9;background:#05080d}
+.camera-frame iframe{width:100%;height:100%;border:0;display:block;background:#05080d}
+.camera-fallback{height:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:#cbd5e1;gap:8px}
+.camera-fallback p{max-width:360px;color:#a9b7c9;font-size:13px;margin:0}
+.camera-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;font-size:11px;color:#9aa9bc}
+.camera-footer a{font-size:12px}
+.wall-note{font-size:12px;color:#aebacd;line-height:1.5;margin:10px 2px 0}
+.camera-card.focused{outline:2px solid #4ade80;outline-offset:2px}
+@media(max-width:700px){.wall-grid{grid-template-columns:1fr}.wall-head{align-items:flex-start}.camera-frame{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -33,7 +54,56 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 <main>
 <div class="notice"><strong>Estado real da central:</strong> na verificação de 23/12/2026, não foram confirmadas quatro transmissões públicas do YouTube prontas para incorporação. Os dois players antigos foram retirados porque um apontava para a página inicial do operador e o outro não entregava reprodução verificável. Esta página não anuncia como “ao vivo” um feed que não foi confirmado.</div>
 
-<section class="grid">
+
+<section class="camera-wall" aria-label="Painel automático de câmeras">
+  <div class="wall-head">
+    <div>
+      <h2>Painel de câmeras · reprodução automática</h2>
+      <div class="sub">Litoral Norte RS · grade 2 × 2 · rotação de foco a cada 20 segundos</div>
+    </div>
+    <div class="wall-controls">
+      <button id="rotation-toggle" type="button">Pausar rotação</button>
+      <button id="refresh-cameras" type="button">Atualizar câmeras</button>
+      <button id="fullscreen-wall" type="button">Tela cheia</button>
+    </div>
+  </div>
+  <div class="wall-grid" id="camera-wall-grid">
+    <article class="camera-card active" data-camera="0">
+      <div class="camera-title"><strong>01 · Praia de Xangri-Lá</strong><span>Fonte CXTv · listada ao vivo</span></div>
+      <div class="camera-frame">
+        <iframe title="Câmera ao vivo da Praia de Xangri-Lá" src="https://www.cxtv.com.br/camera-ao-vivo/praia-de-xangri-la-rs" loading="eager" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="camera-footer"><span>Atualização automática a cada 5 min</span><a href="https://www.cxtv.com.br/camera-ao-vivo/praia-de-xangri-la-rs" target="_blank" rel="noopener">Abrir fonte</a></div>
+    </article>
+    <article class="camera-card" data-camera="1">
+      <div class="camera-title"><strong>02 · Centrinho de Capão da Canoa</strong><span>Fonte CXTv · listada ao vivo</span></div>
+      <div class="camera-frame">
+        <iframe title="Câmera ao vivo do Centrinho de Capão da Canoa" src="https://www.cxtv.com.br/camera-ao-vivo/centrinho-de-capao-da-canoa" loading="eager" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="camera-footer"><span>Atualização automática a cada 5 min</span><a href="https://www.cxtv.com.br/camera-ao-vivo/centrinho-de-capao-da-canoa" target="_blank" rel="noopener">Abrir fonte</a></div>
+    </article>
+    <article class="camera-card" data-camera="2">
+      <div class="camera-title"><strong>03 · Praia de Cidreira</strong><span>Fonte CXTv · fora do ar na última consulta</span></div>
+      <div class="camera-frame">
+        <iframe title="Estado da câmera da Praia de Cidreira" src="https://www.cxtv.com.br/camera-ao-vivo/praia-de-cidreira-rs" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="camera-footer"><span>Será reconsultada a cada 5 min</span><a href="https://www.cxtv.com.br/camera-ao-vivo/praia-de-cidreira-rs" target="_blank" rel="noopener">Abrir fonte</a></div>
+    </article>
+    <article class="camera-card" data-camera="3">
+      <div class="camera-title"><strong>04 · Torres e Passo de Torres</strong><span>Fonte oficial · acesso externo</span></div>
+      <div class="camera-frame">
+        <div class="camera-fallback">
+          <strong>Visualização externa</strong>
+          <p>O operador não autoriza incorporar ou retransmitir suas imagens sem autorização expressa. A câmera abre diretamente no site oficial.</p>
+          <a href="https://torresaovivo.com.br/mapa" target="_blank" rel="noopener">Abrir mapa oficial de câmeras</a>
+        </div>
+      </div>
+      <div class="camera-footer"><span>Sem incorporação por restrição do operador</span><a href="https://torresaovivo.com.br/" target="_blank" rel="noopener">Abrir operador</a></div>
+    </article>
+  </div>
+  <p class="wall-note">A rotação automática destaca um painel por vez; os quatro quadros permanecem no layout. O navegador pode bloquear autoplay ou a incorporação do site externo. As fontes CXTv identificam câmeras como ao vivo, mas a reprodução dentro desta central ainda depende da permissão técnica do provedor e do navegador. A câmera de Cidreira estava marcada como fora do ar na última consulta. Nenhum feed restrito foi contornado.</p>
+</section>
+\n<section class="grid">
 <article class="card">
 <h2>01 — Torres Ao Vivo</h2>
 <div class="meta">Torres e Passo de Torres · rede de câmeras públicas do operador</div>
@@ -80,5 +150,62 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 
 <p class="footer">Verificação de disponibilidade realizada em 23/12/2026. “Site disponível”, “câmera cadastrada” e “vídeo ao vivo reproduzindo” são estados diferentes. A central só voltará a incorporar uma transmissão quando o feed estiver reproduzindo e os termos do operador permitirem a incorporação. Para completar os quatro players do YouTube, são necessárias quatro URLs de transmissões públicas efetivamente ativas e autorizadas.</p>
 </main>
+
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll(".camera-card"));
+  const toggle = document.getElementById("rotation-toggle");
+  const refresh = document.getElementById("refresh-cameras");
+  const fullscreen = document.getElementById("fullscreen-wall");
+  const wall = document.getElementById("camera-wall-grid");
+  let current = 0;
+  let rotationTimer = null;
+  let refreshTimer = null;
+  let rotating = true;
+
+  function focusCard(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.classList.toggle("active", i === current);
+      card.classList.toggle("focused", i === current);
+    });
+  }
+  function startRotation() {
+    if (rotationTimer) clearInterval(rotationTimer);
+    rotating = true;
+    toggle.textContent = "Pausar rotação";
+    rotationTimer = setInterval(() => focusCard(current + 1), 20000);
+  }
+  function stopRotation() {
+    if (rotationTimer) clearInterval(rotationTimer);
+    rotationTimer = null;
+    rotating = false;
+    toggle.textContent = "Retomar rotação";
+  }
+  function refreshFrames() {
+    cards.forEach(card => {
+      const frame = card.querySelector("iframe");
+      if (!frame) return;
+      const url = new URL(frame.src);
+      url.searchParams.set("central_refresh", String(Date.now()));
+      frame.src = url.toString();
+    });
+  }
+  toggle.addEventListener("click", () => rotating ? stopRotation() : startRotation());
+  refresh.addEventListener("click", refreshFrames);
+  fullscreen.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) await wall.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (_) { fullscreen.textContent = "Tela cheia indisponível"; }
+  });
+  startRotation();
+  refreshTimer = setInterval(refreshFrames, 300000);
+  window.addEventListener("pagehide", () => {
+    if (rotationTimer) clearInterval(rotationTimer);
+    if (refreshTimer) clearInterval(refreshTimer);
+  });
+})();
+</script>
 </body>
 </html>
