@@ -4,48 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b10">
-<title>Central Global de Câmeras Públicas</title>
+<title>Central de Câmeras Públicas — Litoral Norte RS</title>
 <style>
-:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8}
+:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8;--green:#4ade80}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:16px clamp(14px,3vw,30px);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#0c1119}
-h1{font-size:clamp(19px,3vw,27px);margin:0;font-weight:750}.sub{font-size:13px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-button,.linkbtn{border:1px solid #34445b;background:#172131;color:var(--text);border-radius:10px;padding:9px 12px;font:600 13px system-ui;cursor:pointer;text-decoration:none}
-main{padding:clamp(10px,2vw,22px);max-width:1900px;margin:auto}
-.intro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.camera{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.camhead{min-height:48px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.camtitle{font-size:13px;font-weight:700}.location{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
-.camtools button{padding:6px 8px;font-size:11px}.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.source{padding:7px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.source a{color:#a9c9ff;text-decoration:none}
-.note{padding:14px 4px;color:var(--muted);font-size:12px;line-height:1.55}
-.camera:fullscreen{background:#000;border:0;border-radius:0;display:flex;flex-direction:column}.camera:fullscreen .frame{flex:1;aspect-ratio:auto}.camera:fullscreen .frame iframe{height:100%}
-@media(max-width:620px){header{align-items:flex-start;flex-direction:column}.grid{gap:8px}.camhead{min-height:44px;padding:6px 7px}.camtitle{font-size:11px}.camtools button{font-size:10px;padding:5px}.intro,.note{font-size:11px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
+header{padding:18px clamp(14px,3vw,30px);border-bottom:1px solid var(--line);background:#0c1119}
+h1{font-size:clamp(20px,3vw,28px);margin:0;font-weight:750}.sub{font-size:13px;color:var(--muted);margin-top:5px}
+main{padding:clamp(12px,2vw,24px);max-width:1200px;margin:auto}
+.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:700;margin:14px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #4ade8080}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.camera{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.camhead{padding:12px 14px;font-weight:700}.location{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
+.frame{width:100%;aspect-ratio:16/9;background:#000}.frame iframe{width:100%;height:100%;border:0;display:block}
+.source{padding:10px 13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}.source a,.links a{color:#a9c9ff}
+h2{font-size:17px;margin:24px 0 8px}.links{color:var(--muted);font-size:13px;line-height:1.7}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div><h1>Central Global de Câmeras Públicas</h1><div class="sub">Webcams públicas · Brasil e exterior · transmissão ao vivo</div></div><div class="actions"><button id="reload">Recarregar quadros</button><button id="sound">Ativar áudio</button></div></header>
+<header>
+<h1>Central de Câmeras Públicas</h1>
+<div class="sub">Litoral Norte do Rio Grande do Sul · fontes públicas fora do YouTube</div>
+</header>
 <main>
-<p class="intro">Painel com transmissões públicas publicadas pelos respectivos canais. Os quadros usam o player oficial do YouTube; algumas transmissões podem ficar temporariamente fora do ar ou exigir toque para iniciar no Safari.</p>
-<section class="grid" id="grid">
-<article class="camera"><div class="camhead"><span class="camtitle">01 — Praia de Bombinhas<span class="location">Santa Catarina · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/TvqE032FjxI?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Praia de Bombinhas" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: CLIMA BC Brazil · <a href="https://camsphere.live/webcam/bombinhas-beach/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">02 — Barra da Lagoa<span class="location">Florianópolis · Santa Catarina · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/QFvgZdRvG-Q?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Barra da Lagoa" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Barra da Lagoa Online · <a href="https://camsphere.live/webcam/barra-da-lagoa-cam-2/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">03 — Lagoinha do Norte<span class="location">Florianópolis · Santa Catarina · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/MQDs8aq_Bu0?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Lagoinha do Norte" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Maaxcam Ao Vivo · <a href="https://camsphere.live/webcam/lagoinha-do-norte-beach/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">04 — Canal do Porto de Santos<span class="location">Santos · São Paulo · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/fGYrAZAdHBU?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Porto de Santos" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Praticagem de São Paulo · <a href="https://camsphere.live/webcam/port-of-santos-channel/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">05 — Praia de Jericoacoara<span class="location">Ceará · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/nhu4X_ke1ZM?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Praia de Jericoacoara" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Vila Kalango · <a href="https://camsphere.live/webcam/jericoacoara-beach/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">06 — Copacabana, Posto 6<span class="location">Rio de Janeiro · Brasil</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/Bz9Hkrk1NcY?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Copacabana Posto 6" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Homes in Rio · <a href="https://camsphere.live/webcam/copacabana-beach-posto-6/" target="_blank" rel="noopener">Fonte da câmera</a></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">07 — Western Harbor<span class="location">Duluth · Minnesota · Estados Unidos</span></span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/mpMdJJjw59E?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Western Harbor Duluth" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div><div class="source">Canal: Duluth Harbor Cam · <a href="https://www.youtube.com/watch?v=mpMdJJjw59E" target="_blank" rel="noopener">Canal oficial</a></div></article>
+<div class="status"><span class="dot"></span>1 câmera com incorporação pública identificada</div>
+<section class="grid">
+<article class="camera">
+<div class="camhead">01 — Praia de Xangri-Lá <span class="location">Postos de salva-vidas 95–96 · Xangri-Lá, RS</span></div>
+<div class="frame">
+<iframe src="https://opencctv.org/embed/466077" title="Praia de Xangri-Lá — postos 95 e 96" allow="autoplay; fullscreen" allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<div class="source">Fonte: OpenCCTV · Câmera operada por terceiro. Incorporação disponibilizada pelo diretório. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/xangri-la/praia-de-xangri-la-lifeguard-posts-95-96-466077" target="_blank" rel="noopener">Abrir página original da câmera</a>.</div>
+</article>
 </section>
-<p class="note">Este painel reúne webcams e transmissões abertas para visualização pública, não câmeras privadas obtidas por falhas de configuração. A disponibilidade pode mudar conforme o proprietário, o YouTube ou a conexão. Para descobrir mais locais, consulte o <a href="https://overlookcams.com/pt/" target="_blank" rel="noopener">diretório mundial Overlook Cams</a> e o <a href="https://camsphere.live/webcams/" target="_blank" rel="noopener">mapa CamSphere</a>.</p>
+<h2>Outras câmeras encontradas — ainda não integradas</h2>
+<div class="links">
+• <strong>Torres:</strong> diretório local informa 48 câmeras cadastradas, 29 online no momento da consulta; várias exigem login. <a href="https://torresaovivo.com.br/" target="_blank" rel="noopener">Ver Torres Ao Vivo</a>.<br>
+• <strong>Torres — câmera OpenCCTV:</strong> página disponível, mas o feed indicava indisponibilidade na verificação. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/torres/torres-313818" target="_blank" rel="noopener">Ver câmera</a>.<br>
+• <strong>Passo de Torres — Rio Mampituba:</strong> listada como câmera pública, mas o feed também indicava indisponibilidade na verificação. <a href="https://www.opencctv.org/cameras/brazil/santa-catarina/passo-de-torres/passo-de-torres-rio-mampituba-netvale-internet-370192" target="_blank" rel="noopener">Ver câmera</a>.<br>
+• <strong>Tramandaí, Imbé, Cidreira e Capão da Canoa:</strong> Ondas do Sul lista câmeras nesses pontos, mas a visualização está condicionada a assinatura. <a href="https://app.ondasdosul.com.br/spots" target="_blank" rel="noopener">Ver lista de picos</a>.
+</div>
+<p class="note">A central incorpora somente players publicados para uso externo. Não acessa câmeras privadas, não contorna login ou assinatura e não retransmite fluxos protegidos. A disponibilidade depende do operador original e pode mudar sem aviso.</p>
 </main>
-<script>
-const frames=[...document.querySelectorAll('iframe')];
-document.querySelector('#reload').addEventListener('click',()=>frames.forEach(f=>{const u=new URL(f.src);f.src=u.href}));
-document.querySelector('#sound').addEventListener('click',()=>{frames.forEach(f=>{const u=new URL(f.src);u.searchParams.set('mute','0');f.src=u.href});document.querySelector('#sound').textContent='Áudio solicitado'});
-document.querySelectorAll('.full').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.camera');if(card.requestFullscreen)card.requestFullscreen()}));
-</script>
 </body>
 </html>
