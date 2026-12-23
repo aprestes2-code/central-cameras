@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#080b10">
 <title>Central de Câmeras Públicas — Litoral Norte RS</title>
 <style>
-:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8;--green:#4ade80}
+:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8;--green:#4ade80;--amber:#fbbf24}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:18px clamp(14px,3vw,30px);border-bottom:1px solid var(--line);background:#0c1119}
 h1{font-size:clamp(20px,3vw,28px);margin:0;font-weight:750}.sub{font-size:13px;color:var(--muted);margin-top:5px}
-main{padding:clamp(12px,2vw,24px);max-width:1200px;margin:auto}
+main{padding:clamp(12px,2vw,24px);max-width:1300px;margin:auto}
 .status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:700;margin:14px 0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #4ade8080}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -18,35 +18,31 @@ main{padding:clamp(12px,2vw,24px);max-width:1200px;margin:auto}
 .camhead{padding:12px 14px;font-weight:700}.location{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
 .frame{width:100%;aspect-ratio:16/9;background:#000}.frame iframe{width:100%;height:100%;border:0;display:block}
 .source{padding:10px 13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}.source a,.links a{color:#a9c9ff}
-h2{font-size:17px;margin:24px 0 8px}.links{color:var(--muted);font-size:13px;line-height:1.7}
+h2{font-size:17px;margin:24px 0 8px}.links{color:var(--muted);font-size:13px;line-height:1.8}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:18px}
 @media(max-width:620px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>Central de Câmeras Públicas</h1>
-<div class="sub">Litoral Norte do Rio Grande do Sul · fontes públicas fora do YouTube</div>
-</header>
+<header><h1>Central de Câmeras Públicas</h1><div class="sub">OpenCCTV · Litoral Norte RS e entorno · fontes públicas</div></header>
 <main>
-<div class="status"><span class="dot"></span>1 câmera com incorporação pública identificada</div>
+<div class="status"><span class="dot"></span>1 player externo OpenCCTV integrado · fontes adicionais catalogadas abaixo</div>
 <section class="grid">
 <article class="camera">
-<div class="camhead">01 — Praia de Xangri-Lá <span class="location">Postos de salva-vidas 95–96 · Xangri-Lá, RS</span></div>
-<div class="frame">
-<iframe src="https://opencctv.org/embed/466077" title="Praia de Xangri-Lá — postos 95 e 96" allow="autoplay; fullscreen" allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
-</div>
-<div class="source">Fonte: OpenCCTV · Câmera operada por terceiro. Incorporação disponibilizada pelo diretório. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/xangri-la/praia-de-xangri-la-lifeguard-posts-95-96-466077" target="_blank" rel="noopener">Abrir página original da câmera</a>.</div>
+<div class="camhead">01 — Aeroporto de Torres<span class="location">Torres, Rio Grande do Sul · câmera operada por Torres Ao Vivo</span></div>
+<div class="frame"><iframe src="https://opencctv.org/embed/344631" title="Aeroporto de Torres — OpenCCTV" allow="autoplay; fullscreen" allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="source">Player de incorporação publicado pelo OpenCCTV. <a href="https://www.opencctv.org/cameras/brazil/torres-airport-344631" target="_blank" rel="noopener">Página da câmera e crédito</a>.</div>
 </article>
 </section>
-<h2>Outras câmeras encontradas — ainda não integradas</h2>
+<h2>Outras câmeras catalogadas pelo OpenCCTV</h2>
 <div class="links">
-• <strong>Torres:</strong> diretório local informa 48 câmeras cadastradas, 29 online no momento da consulta; várias exigem login. <a href="https://torresaovivo.com.br/" target="_blank" rel="noopener">Ver Torres Ao Vivo</a>.<br>
-• <strong>Torres — câmera OpenCCTV:</strong> página disponível, mas o feed indicava indisponibilidade na verificação. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/torres/torres-313818" target="_blank" rel="noopener">Ver câmera</a>.<br>
-• <strong>Passo de Torres — Rio Mampituba:</strong> listada como câmera pública, mas o feed também indicava indisponibilidade na verificação. <a href="https://www.opencctv.org/cameras/brazil/santa-catarina/passo-de-torres/passo-de-torres-rio-mampituba-netvale-internet-370192" target="_blank" rel="noopener">Ver câmera</a>.<br>
-• <strong>Tramandaí, Imbé, Cidreira e Capão da Canoa:</strong> Ondas do Sul lista câmeras nesses pontos, mas a visualização está condicionada a assinatura. <a href="https://app.ondasdosul.com.br/spots" target="_blank" rel="noopener">Ver lista de picos</a>.
+• <strong>Xangri-Lá — postos de salva-vidas 95–96:</strong> feed classificado como IFRAME, mas o link de origem identificado pelo diretório é YouTube; não atende ao filtro de fora do YouTube. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/xangri-la/praia-de-xangri-la-lifeguard-posts-95-96-466077" target="_blank" rel="noopener">Abrir ficha</a>.<br>
+• <strong>Xangri-Lá — câmera sudeste:</strong> feed de imagem, indisponível na verificação, apesar de histórico recente de uptime. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/xangri-la/xangri-la-south-east-praia-de-xangri-la-421836" target="_blank" rel="noopener">Abrir ficha</a>.<br>
+• <strong>Torres — Praia Grande:</strong> feed de imagem indisponível na verificação. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/torres/torres-torres-praia-grande-313574" target="_blank" rel="noopener">Abrir ficha</a>.<br>
+• <strong>Torres — outras duas câmeras de praia:</strong> listadas como ativas no catálogo, mas retornaram “Feed unavailable” no acesso direto. <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/torres/torres-314430" target="_blank" rel="noopener">Torres 314430</a> · <a href="https://www.opencctv.org/cameras/brazil/rio-grande-do-sul/torres/torres-314115" target="_blank" rel="noopener">Torres 314115</a>.<br>
+• <strong>Passo de Torres — Rio Mampituba:</strong> feed de imagem indisponível na verificação. <a href="https://www.opencctv.org/cameras/brazil/santa-catarina/passo-de-torres/passo-de-torres-rio-mampituba-netvale-internet-370192" target="_blank" rel="noopener">Abrir ficha</a>.
 </div>
-<p class="note">A central incorpora somente players publicados para uso externo. Não acessa câmeras privadas, não contorna login ou assinatura e não retransmite fluxos protegidos. A disponibilidade depende do operador original e pode mudar sem aviso.</p>
+<p class="note">OpenCCTV agrega feeds públicos operados por terceiros. A câmera do Aeroporto de Torres é operada por Torres Ao Vivo; a incorporação exibida aqui é a disponibilizada pelo diretório. Os demais itens são apenas referências catalogadas, não transmissões confirmadas nesta central. Não há acesso a câmeras privadas nem contorno de login ou assinatura.</p>
 </main>
 </body>
 </html>
