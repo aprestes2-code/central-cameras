@@ -1,30 +1,53 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10"><title>Central de Monitoramento — 4 transmissões</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<title>Central de Monitoramento — 4 transmissões</title>
 <style>
-:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8;--accent:#55b7ff}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:16px clamp(14px,3vw,30px);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#0c1119;position:sticky;top:0;z-index:5}
-h1{font-size:clamp(17px,3vw,24px);margin:0;font-weight:750}.sub{font-size:12px;color:var(--muted);margin-top:3px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.open{border:1px solid #34445b;background:#172131;color:var(--text);border-radius:10px;padding:9px 12px;font:600 13px system-ui;cursor:pointer;text-decoration:none}button:active,.open:active{transform:scale(.98)}
-main{padding:clamp(10px,2vw,22px);max-width:1800px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.camera{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.camhead{height:42px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.camtitle{font-size:13px;font-weight:700}.camtools{display:flex;gap:6px}.camtools button,.camtools a{padding:5px 8px;font-size:12px}.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{padding:10px 14px;color:var(--muted);font-size:12px;line-height:1.5}.camera:fullscreen{background:#000;border:0;border-radius:0;display:flex;flex-direction:column}.camera:fullscreen .frame{flex:1;aspect-ratio:auto}.camera:fullscreen .frame iframe{height:100%}
-@media(max-width:620px){header{align-items:flex-start}.grid{gap:8px}.camhead{height:auto;min-height:38px;padding:5px 7px}.camtitle{font-size:11px}.camtools{gap:3px}.camtools button,.camtools a{font-size:10px;padding:5px}.note{font-size:11px}}
+h1{font-size:clamp(17px,3vw,24px);margin:0;font-weight:750}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #34445b;background:#172131;color:var(--text);border-radius:10px;padding:9px 12px;font:600 13px system-ui;cursor:pointer}
+button:active{transform:scale(.98)}
+main{padding:clamp(10px,2vw,22px);max-width:1800px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.camera{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.camhead{height:42px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.camtitle{font-size:13px;font-weight:700}
+.camtools{display:flex;gap:6px}
+.camtools button{padding:5px 8px;font-size:12px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{padding:10px 14px;color:var(--muted);font-size:12px;line-height:1.5}
+.camera:fullscreen{background:#000;border:0;border-radius:0;display:flex;flex-direction:column}
+.camera:fullscreen .frame{flex:1;aspect-ratio:auto}
+.camera:fullscreen .frame iframe{height:100%}
+@media(max-width:620px){header{align-items:flex-start}.grid{gap:8px}.camhead{height:auto;min-height:38px;padding:5px 7px}.camtitle{font-size:11px}.camtools{gap:3px}.camtools button{font-size:10px;padding:5px}.note{font-size:11px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.frame{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
-<header><div><h1>Central de Monitoramento</h1><div class="sub">4 transmissões ao vivo · visualização independente</div></div><div class="actions"><button id="reload">Recarregar vídeos</button><button id="sound">Ativar áudio</button></div></header>
-<main><section class="grid" id="grid">
-<article class="camera"><div class="camhead"><span class="camtitle">Câmera 01</span><div class="camtools"><a class="open" href="https://www.youtube.com/live/uaE3-rIJFPE?is=eKVy3od_sLy6TKNH" target="_blank" rel="noopener">YouTube ↗</a><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/uaE3-rIJFPE?autoplay=1&mute=1&playsinline=1&rel=0" title="Câmera 01" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">Câmera 02</span><div class="camtools"><a class="open" href="https://www.youtube.com/live/A5XGjNSWm4E?is=Mh31X1jT0sONxH5W" target="_blank" rel="noopener">YouTube ↗</a><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/A5XGjNSWm4E?autoplay=1&mute=1&playsinline=1&rel=0" title="Câmera 02" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">Câmera 03</span><div class="camtools"><a class="open" href="https://www.youtube.com/live/6JyqYfo_LB0?is=z2uhcHbtPGc6zn8p" target="_blank" rel="noopener">YouTube ↗</a><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/6JyqYfo_LB0?autoplay=1&mute=1&playsinline=1&rel=0" title="Câmera 03" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
-<article class="camera"><div class="camhead"><span class="camtitle">Câmera 04</span><div class="camtools"><a class="open" href="https://www.youtube.com/live/Q7VS4S-fNFI?is=ambUcv2KRoM1y4q_" target="_blank" rel="noopener">YouTube ↗</a><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube.com/embed/Q7VS4S-fNFI?autoplay=1&mute=1&playsinline=1&rel=0" title="Câmera 04" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
-</section><p class="note">As transmissões podem bloquear a incorporação ou exigir disponibilidade do canal. Se uma câmera não carregar, use o botão YouTube daquela janela. A reprodução automática depende das permissões do navegador; o áudio começa desligado.</p></main>
+<header><div><h1>Central de Monitoramento</h1><div class="sub">4 transmissões ao vivo · reprodução dentro desta página</div></div><div class="actions"><button id="reload">Recarregar vídeos</button><button id="sound">Ativar áudio</button></div></header>
+<main>
+<section class="grid" id="grid">
+<article class="camera"><div class="camhead"><span class="camtitle">Câmera 01 — Aeroporto CAM 1</span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/iUP-qe-zxgk?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Câmera 01 — Aeroporto CAM 1" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
+<article class="camera"><div class="camhead"><span class="camtitle">Câmera 02 — Aeroporto CAM 2</span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/A5XGjNSWm4E?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Câmera 02 — Aeroporto CAM 2" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
+<article class="camera"><div class="camhead"><span class="camtitle">Câmera 03 — Guaíba / Brasil Caramelo</span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/6JyqYfo_LB0?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Câmera 03 — Guaíba / Brasil Caramelo" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
+<article class="camera"><div class="camhead"><span class="camtitle">Câmera 04 — Pôr do Sol Guaíba</span><div class="camtools"><button class="full">Tela cheia</button></div></div><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Q7VS4S-fNFI?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Câmera 04 — Pôr do Sol Guaíba" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div></article>
+</section>
+<p class="note">Os quatro players permanecem nesta página. A reprodução automática pode ser bloqueada pelo Safari. Se o proprietário de uma transmissão impedir a incorporação ou o vídeo estiver indisponível, o quadro mostrará a mensagem do player; a central não abrirá links externos.</p>
+</main>
 <script>
 const frames=[...document.querySelectorAll('iframe')];
 document.querySelector('#reload').addEventListener('click',()=>frames.forEach(f=>{const u=new URL(f.src);f.src=u.href}));
 document.querySelector('#sound').addEventListener('click',()=>{frames.forEach(f=>{const u=new URL(f.src);u.searchParams.set('mute','0');f.src=u.href});document.querySelector('#sound').textContent='Áudio solicitado'});
 document.querySelectorAll('.full').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.camera');if(card.requestFullscreen)card.requestFullscreen()}));
 </script>
-</body></html>
+</body>
+</html>
