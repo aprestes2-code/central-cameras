@@ -1,0 +1,46 @@
+name: VDM traffic data collection
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect-vdm.mjs"
+      - "scripts/inspect-vdm.mjs"
+      - "package.json"
+      - ".github/workflows/vdm-traffic-collection.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vdm-traffic-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Collect official VDM data
+        run: node scripts/collect-vdm.mjs
+      - name: Upload raw data and validation manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vdm-traffic-${{ github.run_id }}
+          path: artifacts/vdm-collection/
+          if-no-files-found: error
+          retention-days: 30
