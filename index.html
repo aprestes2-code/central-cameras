@@ -90,6 +90,16 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 .vdm-history-caption{font-size:11px;color:#9fb0c5;line-height:1.5;margin-top:7px}
 @media(max-width:650px){.vdm-history-chart{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.vdm-history-bars{height:75px}}
 
+
+/* Inteligência de Deslocamento entre Sensores (IDS) */
+.ids-panel{margin:16px 0;padding:14px;border:1px solid #46506a;border-radius:11px;background:#101927}
+.ids-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.ids-head strong{font-size:15px}.ids-badge{display:inline-block;border:1px solid #8a6a2c;background:#2a2112;color:#f8dca3;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:750}
+.ids-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ids-item{background:#0b1420;border:1px solid #2b3a50;border-radius:9px;padding:10px;min-width:0}
+.ids-item strong{display:block;font-size:12px;margin-bottom:5px}.ids-item span{font-size:11px;line-height:1.5;color:#aebacd}
+.ids-foot{font-size:11px;line-height:1.55;color:#aebacd;margin:12px 0 0}
+@media(max-width:650px){.ids-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -200,6 +210,24 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
       <thead><tr><th>Posição</th><th>Ponto</th><th>Entradas</th><th>Saídas</th><th>Total</th><th>Saldo E−S</th></tr></thead>
       <tbody id="vdm-ranking"><tr><td colspan="6">Aguardando análise…</td></tr></tbody>
     </table></div>
+
+    <section class="ids-panel" aria-label="Inteligência de Deslocamento entre Sensores">
+      <div class="ids-head"><strong>Inteligência de Deslocamento entre Sensores · IDS</strong><span class="ids-badge" id="ids-status">Base temporal em formação</span></div>
+      <p>A IDS compara variações de passagens entre sensores conectados por rodovias, respeitando o sentido de circulação e a janela estimada de viagem. Um aumento posterior no sensor seguinte pode indicar continuidade de parte do fluxo observado no primeiro.</p>
+      <div class="ids-grid">
+        <div class="ids-item"><strong>1 · Detecção de aumento</strong><span>Compara o volume recente de cada ponto com seu padrão habitual para o mesmo horário e dia da semana.</span></div>
+        <div class="ids-item"><strong>2 · Janela de deslocamento</strong><span>Usa distância rodoviária validada e velocidade média por sentido para estimar quando o fluxo pode alcançar o próximo sensor.</span></div>
+        <div class="ids-item"><strong>3 · Compatibilidade de fluxo</strong><span>Compara horário, direção e magnitude das variações. Resultados serão classificados como compatibilidade baixa, moderada ou alta.</span></div>
+      </div>
+      <div class="ids-subhead vdm-subhead">Pares de sensores em análise</div>
+      <div class="vdm-table-wrap"><table class="vdm-table"><thead><tr><th>Origem</th><th>Destino candidato</th><th>Corredor a validar</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Osório · ERS-389</td><td>Tramandaí · ERS-030</td><td>ERS-030 / conexão local</td><td>Rota e distância em validação</td></tr>
+        <tr><td>Maquiné · ERS-407</td><td>Terra de Areia · ERS-486</td><td>BR-101 / conexões</td><td>Rota e distância em validação</td></tr>
+        <tr><td>Terra de Areia · ERS-486</td><td>Osório · ERS-389</td><td>BR-101 / conexões</td><td>Rota e distância em validação</td></tr>
+      </tbody></table></div>
+      <p class="ids-foot" id="ids-readiness">A análise de correlação ainda não está ativa: é necessário acumular histórico horário suficiente, validar as distâncias entre os equipamentos e calibrar os padrões de cada ponto. Nenhuma associação entre sensores será apresentada como identificação de veículo.</p>
+    </section>
     <p class="vdm-history-caption" id="vdm-analysis-caveat">O perfil horário é agregado pelo painel oficial. O dia atual, ainda incompleto, não é usado para determinar o maior dia completo.</p>
     <p class="vdm-state" id="vdm-state">Os dados serão exibidos após a primeira publicação automática. A coleta roda de hora em hora; os valores têm o horário de captura indicado acima.</p>
     <div class="traffic-actions"><a href="./data/vdm/historico-7-dias.csv" target="_blank" rel="noopener">Baixar histórico CSV</a><a href="https://vdm.cprvbm.rs.gov.br/" target="_blank" rel="noopener">Abrir painel oficial</a></div>
@@ -336,7 +364,7 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         ['Entradas · 7 dias',fmt(m.entrada)],
         ['Saídas · 7 dias',fmt(m.saida)],
         ['Total · 7 dias',fmt(m.total)],
-        ['Janela atual · veículos',fmt((a.regiao||{}).total)]
+        ['Janela atual · passagens',fmt((a.regiao||{}).total)]
       ].map(([label,value]) => '<div class="vdm-kpi"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
       const tbody = document.getElementById('vdm-points');
       tbody.innerHTML = locais.map(p => {
@@ -357,6 +385,12 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
           return '<div class="vdm-history-day"><div class="vdm-history-bars"><span class="vdm-history-bar" style="height:'+hIn+'px" title="Entrada: '+fmt(day.entry)+'"></span><span class="vdm-history-bar out" style="height:'+hOut+'px" title="Saída: '+fmt(day.exit)+'"></span></div><span>'+safe(day.date.slice(8,10)+'/'+day.date.slice(5,7))+'</span></div>';
         }).join('');
         const snapshots = history.snapshots || [];
+        const idsStatus = document.getElementById('ids-status');
+        const idsReadiness = document.getElementById('ids-readiness');
+        if (idsStatus && idsReadiness) {
+          idsStatus.textContent = snapshots.length >= 24 ? 'Histórico mínimo acumulado' : 'Base temporal em formação';
+          idsReadiness.textContent = 'Coletas horárias preservadas: '+snapshots.length+' de 24 necessárias para iniciar a calibração temporal. Mesmo após esse mínimo, a IDS só emitirá compatibilidades depois da validação das rotas, distâncias, sentidos e padrões horários. Correlação de fluxo não identifica veículos individuais.';
+        }
         document.getElementById('vdm-history-caption').textContent = 'Arquivo histórico: '+days.length+' dias com registro e '+snapshots.length+' coletas horárias preservadas (limite de 720). As barras mostram entradas (verde) e saídas (azul). Última atualização do arquivo: '+new Date(history.generated_at_utc).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'})+'.';
       } else {
         document.getElementById('vdm-history-caption').textContent = 'Histórico acumulado ainda não publicado. Os registros serão criados pela próxima coleta automática.';
