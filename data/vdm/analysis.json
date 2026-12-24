@@ -120,6 +120,22 @@
     "Contagens representam passagens nos sensores, não veículos únicos.",
     "O dia de referência pode estar incompleto e foi excluído da identificação do dia de maior movimento.",
     "O perfil horário é agregado pelo painel oficial e não permite atribuir uma hora de pico a uma data específica.",
-    "Os cinco pontos não devem ser somados como veículos únicos; um veículo pode passar por mais de um sensor."
-  ]
+    "Os cinco pontos não devem ser somados como veículos únicos; um veículo pode passar por mais de um sensor.",
+    "A janela atual de agora.regiao e metricas.ultima_hora são campos de respostas distintas e não devem ser comparados como equivalentes sem validação da janela temporal."
+  ],
+  "window_comparison": {
+    "current_window_label": "das 03:30 às 04:29",
+    "current_window_minutes": 59.8,
+    "current_window_entry": 281,
+    "current_window_exit": 224,
+    "current_window_total": 505,
+    "metrics_last_hour_entry": 190,
+    "metrics_last_hour_exit": 173,
+    "metrics_last_hour_total": 363,
+    "entry_difference": 91,
+    "exit_difference": 51,
+    "total_difference": 142,
+    "comparable": false,
+    "note": "Os campos vêm de respostas distintas do VDM. A documentação disponível não confirma que usam o mesmo intervalo ou instante de corte; portanto, a diferença de 142 passagens é uma divergência observada entre campos, não uma diferença comprovada da mesma janela."
+  }
 }
