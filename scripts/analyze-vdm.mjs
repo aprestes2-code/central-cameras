@@ -51,7 +51,7 @@ const report = {
     days_available: daily.length,
     complete_days_used_for_peak: completeDays.length,
     current_day_excluded_from_peak: true,
-    hourly_profile: 'média por hora do dia no período consultado; não representa contagem de uma hora específica'
+    hourly_profile: 'perfil agregado por hora do dia no período consultado; não representa contagem de uma hora específica'
   },
   totals: {
     entry: Number(metrics.entrada || 0),
