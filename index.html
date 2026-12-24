@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b10">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Central de Vídeo Monitoramento — Litoral Norte RS</title>
 <style>
 :root{color-scheme:dark;--bg:#080b10;--panel:#111722;--line:#273244;--text:#eef3fa;--muted:#98a6b8;--green:#4ade80;--amber:#fbbf24;--red:#fb7185}
@@ -61,6 +62,12 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 
 
 /* Dados VDM publicados pela coleta automática */
+.vdm-direction-map{height:420px;min-height:320px;border:1px solid #2b3d52;border-radius:10px;overflow:hidden;background:#0b1420}
+.vdm-map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#c4d0df;margin:8px 0}
+.vdm-map-legend span{display:inline-flex;align-items:center;gap:6px}
+.vdm-map-swatch{width:22px;height:4px;border-radius:3px;display:inline-block}
+.vdm-map-swatch.in{background:#ef4444}.vdm-map-swatch.out{background:#3b82f6}
+@media(max-width:650px){.vdm-direction-map{height:360px}}
 .vdm-live{margin:14px 0;padding:14px;border:1px solid #31506b;border-radius:12px;background:#0b1420}
 .vdm-live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .vdm-live-head strong{font-size:15px}.vdm-updated{font-size:11px;color:#9fb0c5}
@@ -183,6 +190,10 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
       <div class="vdm-kpi"><span>Total · 7 dias</span><strong>—</strong></div>
       <div class="vdm-kpi"><span>Última janela · veículos</span><strong>—</strong></div>
     </div>
+    <div class="vdm-subhead">Mapa dos sentidos de circulação · janela atual</div>
+    <div class="vdm-map-legend"><span><i class="vdm-map-swatch in"></i>Entrada · vermelho</span><span><i class="vdm-map-swatch out"></i>Saída · azul</span></div>
+    <div id="vdm-direction-map" class="vdm-direction-map" role="img" aria-label="Mapa dos sentidos de entrada e saída nos cinco sensores VDM"></div>
+    <p class="vdm-history-caption" id="vdm-direction-map-note">As linhas usam os trajetos e sentidos publicados pelo VDM. Os números indicam passagens na janela atual, não veículos únicos.</p>
     <div class="vdm-subhead">Fluxo por ponto de contagem · últimos 7 dias</div>
     <div class="vdm-table-wrap"><table class="vdm-table">
       <thead><tr><th>Ponto</th><th>Entrada</th><th>Saída</th><th>Total</th><th>Vel. média E/S</th><th>Situação</th></tr></thead>
@@ -351,6 +362,8 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 })();
 </script>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-polylinedecorator@1.7.0/dist/leaflet.polylineDecorator.js"></script>
 <script>
 (() => {
   const fmt = n => Number(n || 0).toLocaleString('pt-BR');
@@ -373,6 +386,57 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         ['Total · 7 dias',fmt(m.total)],
         ['Janela atual · passagens',fmt((a.regiao||{}).total)]
       ].map(([label,value]) => '<div class="vdm-kpi"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+      const mapEl = document.getElementById('vdm-direction-map');
+      if (mapEl && window.L) {
+        if (!window.vdmDirectionMap) {
+          window.vdmDirectionMap = L.map(mapEl, { scrollWheelZoom:false }).setView([-29.85,-50.35], 9);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:18, attribution:'© OpenStreetMap' }).addTo(window.vdmDirectionMap);
+          window.vdmDirectionLayers = L.layerGroup().addTo(window.vdmDirectionMap);
+        }
+        const map = window.vdmDirectionMap;
+        const layers = window.vdmDirectionLayers;
+        layers.clearLayers();
+        const bounds = [];
+        const parseRoute = raw => {
+          try {
+            const u = new URL(raw);
+            const points = [];
+            const add = value => {
+              if (!value) return;
+              const pair = value.split(',').map(Number);
+              if (pair.length===2 && pair.every(Number.isFinite)) points.push([pair[0],pair[1]]);
+            };
+            add(u.searchParams.get('origin'));
+            (u.searchParams.get('waypoints') || '').split('|').forEach(add);
+            add(u.searchParams.get('destination'));
+            return points;
+          } catch (_) { return []; }
+        };
+        (a.locais || []).forEach(p => {
+          ['entrada','saida'].forEach(direction => {
+            const item = p.transito?.[direction] || {};
+            const route = parseRoute(item.mapa);
+            if (route.length < 2) return;
+            const entering = direction === 'entrada';
+            const color = entering ? '#ef4444' : '#3b82f6';
+            const count = Number(p[direction] || 0);
+            const line = L.polyline(route, { color, weight:5, opacity:.88, lineCap:'round' }).addTo(layers);
+            if (L.polylineDecorator) {
+              L.polylineDecorator(line, { patterns:[{ offset:'92%', repeat:0, symbol:L.Symbol.arrowHead({ pixelSize:13, polygon:false, pathOptions:{ color, fillOpacity:1, weight:3 } }) }] }).addTo(layers);
+            }
+            const mid = route[Math.floor(route.length/2)];
+            L.circleMarker(mid, { radius:6, color:'#e5edf7', weight:2, fillColor:color, fillOpacity:1 })
+              .bindPopup('<strong>'+safe(p.local)+'</strong><br>'+ (entering?'Entrada':'Saída') + ': '+fmt(count)+' passagens<br>'+safe(item.trecho || '')+'<br>Velocidade: '+fmt(item.velocidade)+' km/h · '+safe(item.situacao || 'Sem informação'))
+              .addTo(layers);
+            route.forEach(point=>bounds.push(point));
+          });
+        });
+        if (bounds.length) map.fitBounds(bounds, { padding:[18,18] });
+        setTimeout(()=>map.invalidateSize(),100);
+        document.getElementById('vdm-direction-map-note').textContent = 'Janela: '+safe(a.janela || 'não informada')+'. Vermelho = entrada; azul = saída. Setas seguem os trajetos publicados pelo VDM. As contagens são passagens, não veículos únicos.';
+      } else if (mapEl) {
+        mapEl.textContent = 'Biblioteca cartográfica indisponível. Consulte os trajetos diretamente no painel oficial.';
+      }
       const tbody = document.getElementById('vdm-points');
       tbody.innerHTML = locais.map(p => {
         const te = p.transito?.entrada || {}, ts = p.transito?.saida || {};
