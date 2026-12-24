@@ -1,44 +1,44 @@
 {
-  "agora": "04:19",
+  "agora": "04:26",
   "hora_atual": 4,
-  "janela": "das 03:30 às 04:19",
-  "waze_lido": "04:18",
+  "janela": "das 03:30 às 04:26",
+  "waze_lido": "04:26",
   "regiao": {
-    "entrada": 237,
-    "saida": 187,
-    "normal": 10,
-    "lento": 0,
+    "entrada": 269,
+    "saida": 212,
+    "normal": 9,
+    "lento": 1,
     "sem_info": 0,
-    "total": 424,
+    "total": 481,
     "anterior": {
       "entrada": 456,
       "saida": 242
     },
-    "minutos": 49.5,
+    "minutos": 56.3,
     "vpm": {
       "entrada": 4.8,
       "saida": 3.8
     },
-    "vpm_minutos": 49.5
+    "vpm_minutos": 56.3
   },
   "locais": [
     {
       "local": "Tramandaí · ERS-030 km 90",
       "cidade": "Tramandaí",
       "via": "ERS-030 km 90",
-      "entrada": 59,
-      "saida": 45,
+      "entrada": 61,
+      "saida": 51,
       "hora_anterior": 181,
       "hoje": {
-        "entrada": 779,
-        "saida": 448
+        "entrada": 781,
+        "saida": 454
       },
       "e": false,
       "transito": {
         "entrada": {
-          "nivel": 0,
-          "situacao": "Normal",
-          "velocidade": 62,
+          "nivel": 1,
+          "situacao": "Lento",
+          "velocidade": 54.9,
           "velocidade_tipica": 77.6,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.894870,-50.284873&destination=-30.001949,-50.173504&waypoints=-29.915954,-50.268712%7C-29.971392,-50.226640%7C-29.981586,-50.201956",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.894870,-50.284873&daddr=-29.915954,-50.268712+to:-29.971392,-50.226640+to:-29.981586,-50.201956+to:-30.001949,-50.173504",
@@ -47,15 +47,15 @@
         "saida": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 68.9,
-          "velocidade_tipica": 77.6,
+          "velocidade": 69.2,
+          "velocidade_tipica": 77.7,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.005493,-50.167405&destination=-29.894491,-50.283105&waypoints=-29.987772,-50.194127%7C-29.965751,-50.229768%7C-29.916063,-50.268497",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-30.005493,-50.167405&daddr=-29.987772,-50.194127+to:-29.965751,-50.229768+to:-29.916063,-50.268497+to:-29.894491,-50.283105",
           "trecho": "ERS-030 | TRAMANDAÍ -> OSÓRIO | LITORAL NORTE"
         }
       },
       "vpm": {
-        "entrada": 1.2,
+        "entrada": 1.1,
         "saida": 0.9
       }
     },
@@ -63,20 +63,20 @@
       "local": "Osório · ERS-389 km 01",
       "cidade": "Osório",
       "via": "ERS-389 km 01",
-      "entrada": 50,
-      "saida": 41,
+      "entrada": 57,
+      "saida": 49,
       "hora_anterior": 167,
       "hoje": {
-        "entrada": 660,
-        "saida": 513
+        "entrada": 667,
+        "saida": 521
       },
       "e": false,
       "transito": {
         "entrada": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 74.5,
-          "velocidade_tipica": 82.8,
+          "velocidade": 75.1,
+          "velocidade_tipica": 83.7,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.871248,-50.088534&destination=-29.910904,-50.257636&waypoints=-29.871371,-50.130858%7C-29.882181,-50.187082%7C-29.893248,-50.229702",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.871248,-50.088534&daddr=-29.871371,-50.130858+to:-29.882181,-50.187082+to:-29.893248,-50.229702+to:-29.910904,-50.257636",
           "trecho": "ERS-389 | IMBÉ -> OSÓRIO | LITORAL NORTE"
@@ -84,8 +84,8 @@
         "saida": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 72.5,
-          "velocidade_tipica": 78.8,
+          "velocidade": 70.6,
+          "velocidade_tipica": 79.1,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.910965,-50.258048&destination=-29.873782,-50.090549&waypoints=-29.892846,-50.229445%7C-29.882181,-50.187082%7C-29.871329,-50.131748",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.910965,-50.258048&daddr=-29.892846,-50.229445+to:-29.882181,-50.187082+to:-29.871329,-50.131748+to:-29.873782,-50.090549",
           "trecho": "ERS-389 | OSÓRIO-> IMBÉ | LITORAL NORTE"
@@ -93,27 +93,27 @@
       },
       "vpm": {
         "entrada": 1,
-        "saida": 0.8
+        "saida": 0.9
       }
     },
     {
       "local": "Capivari do Sul · ERS-040 km 64",
       "cidade": "Capivari do Sul",
       "via": "ERS-040 km 64",
-      "entrada": 37,
-      "saida": 31,
+      "entrada": 55,
+      "saida": 38,
       "hora_anterior": 102,
       "hoje": {
-        "entrada": 627,
-        "saida": 246
+        "entrada": 645,
+        "saida": 253
       },
       "e": false,
       "transito": {
         "entrada": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 69.7,
-          "velocidade_tipica": 75,
+          "velocidade": 69.4,
+          "velocidade_tipica": 75.2,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.090247,-51.011528&destination=-30.146487,-50.521043&waypoints=-30.132384,-50.919873%7C-30.135395,-50.857328%7C-30.114108,-50.793738",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-30.090247,-51.011528&daddr=-30.132384,-50.919873+to:-30.135395,-50.857328+to:-30.114108,-50.793738+to:-30.146487,-50.521043",
           "trecho": "ERS-040 | VIAMÃO -> CAPIVARI DO SUL | LITORAL NORTE"
@@ -121,65 +121,28 @@
         "saida": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 71.8,
-          "velocidade_tipica": 76.6,
+          "velocidade": 72.2,
+          "velocidade_tipica": 77,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.146425,-50.521722&destination=-30.090156,-51.012091&waypoints=-30.114108,-50.793738%7C-30.135554,-50.857726%7C-30.130047,-50.922964",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-30.146425,-50.521722&daddr=-30.114108,-50.793738+to:-30.135554,-50.857726+to:-30.130047,-50.922964+to:-30.090156,-51.012091",
           "trecho": "ERS-040 | CAPIVARI DO SUL -> VIAMÃO | LITORAL NORTE"
         }
       },
       "vpm": {
-        "entrada": 0.7,
-        "saida": 0.6
+        "entrada": 1,
+        "saida": 0.7
       }
     },
     {
       "local": "Terra de Areia · ERS-486 km 37",
       "cidade": "Terra de Areia",
       "via": "ERS-486 km 37",
-      "entrada": 47,
-      "saida": 39,
+      "entrada": 49,
+      "saida": 42,
       "hora_anterior": 158,
       "hoje": {
-        "entrada": 322,
-        "saida": 191
-      },
-      "e": false,
-      "transito": {
-        "entrada": {
-          "nivel": 0,
-          "situacao": "Normal",
-          "velocidade": 70.2,
-          "velocidade_tipica": 75,
-          "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.503539,-50.108326&destination=-29.616323,-49.960354&waypoints=-29.544627,-50.082878%7C-29.567233,-50.048310%7C-29.591205,-50.028499",
-          "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.503539,-50.108326&daddr=-29.544627,-50.082878+to:-29.567233,-50.048310+to:-29.591205,-50.028499+to:-29.616323,-49.960354",
-          "trecho": "ERS-486 | ITATI -> TERRA DE AREIA  | LITORAL NORTE"
-        },
-        "saida": {
-          "nivel": 0,
-          "situacao": "Normal",
-          "velocidade": 71.9,
-          "velocidade_tipica": 78.6,
-          "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.616580,-49.959524&destination=-29.501822,-50.108339&waypoints=-29.591205,-50.028499%7C-29.567233,-50.048310%7C-29.542531,-50.084053",
-          "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.616580,-49.959524&daddr=-29.591205,-50.028499+to:-29.567233,-50.048310+to:-29.542531,-50.084053+to:-29.501822,-50.108339",
-          "trecho": "ERS-486 | TERRA DE AREIA -> ITATI | LITORAL NORTE"
-        }
-      },
-      "vpm": {
-        "entrada": 0.9,
-        "saida": 0.8
-      }
-    },
-    {
-      "local": "Maquiné · ERS-407 km 0",
-      "cidade": "Maquiné",
-      "via": "ERS-407 km 0",
-      "entrada": 44,
-      "saida": 31,
-      "hora_anterior": 90,
-      "hoje": {
-        "entrada": 406,
-        "saida": 181
+        "entrada": 324,
+        "saida": 194
       },
       "e": false,
       "transito": {
@@ -187,7 +150,44 @@
           "nivel": 0,
           "situacao": "Normal",
           "velocidade": 70.9,
-          "velocidade_tipica": 76.1,
+          "velocidade_tipica": 75.6,
+          "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.503539,-50.108326&destination=-29.616323,-49.960354&waypoints=-29.544627,-50.082878%7C-29.567233,-50.048310%7C-29.591205,-50.028499",
+          "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.503539,-50.108326&daddr=-29.544627,-50.082878+to:-29.567233,-50.048310+to:-29.591205,-50.028499+to:-29.616323,-49.960354",
+          "trecho": "ERS-486 | ITATI -> TERRA DE AREIA  | LITORAL NORTE"
+        },
+        "saida": {
+          "nivel": 0,
+          "situacao": "Normal",
+          "velocidade": 72.5,
+          "velocidade_tipica": 79.1,
+          "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.616580,-49.959524&destination=-29.501822,-50.108339&waypoints=-29.591205,-50.028499%7C-29.567233,-50.048310%7C-29.542531,-50.084053",
+          "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.616580,-49.959524&daddr=-29.591205,-50.028499+to:-29.567233,-50.048310+to:-29.542531,-50.084053+to:-29.501822,-50.108339",
+          "trecho": "ERS-486 | TERRA DE AREIA -> ITATI | LITORAL NORTE"
+        }
+      },
+      "vpm": {
+        "entrada": 0.9,
+        "saida": 0.7
+      }
+    },
+    {
+      "local": "Maquiné · ERS-407 km 0",
+      "cidade": "Maquiné",
+      "via": "ERS-407 km 0",
+      "entrada": 47,
+      "saida": 32,
+      "hora_anterior": 90,
+      "hoje": {
+        "entrada": 409,
+        "saida": 182
+      },
+      "e": false,
+      "transito": {
+        "entrada": {
+          "nivel": 0,
+          "situacao": "Normal",
+          "velocidade": 70.9,
+          "velocidade_tipica": 75.9,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.777564,-50.173004&destination=-29.771467,-50.058216&waypoints=-29.775866,-50.148618%7C-29.768613,-50.109642%7C-29.772306,-50.089241",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.777564,-50.173004&daddr=-29.775866,-50.148618+to:-29.768613,-50.109642+to:-29.772306,-50.089241+to:-29.771467,-50.058216",
           "trecho": "ERS-407 | MORRO ALTO -> XANGRI-LÁ | LITORAL NORTE"
@@ -195,30 +195,30 @@
         "saida": {
           "nivel": 0,
           "situacao": "Normal",
-          "velocidade": 74.4,
-          "velocidade_tipica": 81.4,
+          "velocidade": 74.5,
+          "velocidade_tipica": 81.2,
           "mapa": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.771455,-50.058450&destination=-29.777628,-50.173161&waypoints=-29.772306,-50.089241%7C-29.768724,-50.109512%7C-29.775866,-50.148618",
           "mapa_embed": "https://maps.google.com/maps?output=embed&dirflg=d&saddr=-29.771455,-50.058450&daddr=-29.772306,-50.089241+to:-29.768724,-50.109512+to:-29.775866,-50.148618+to:-29.777628,-50.173161",
           "trecho": "ERS-407 | XANGRI-LÁ -> MORRO ALTO | LITORAL NORTE"
         }
       },
       "vpm": {
-        "entrada": 0.9,
+        "entrada": 0.8,
         "saida": 0.6
       }
     }
   ],
   "hoje": {
-    "entrada": 2794,
-    "saida": 1579,
-    "total": 4373,
+    "entrada": 2826,
+    "saida": 1604,
+    "total": 4430,
     "por_hora": {
       "entrada": [
         1117,
         720,
         541,
         325,
-        91,
+        123,
         0,
         0,
         0,
@@ -244,7 +244,7 @@
         402,
         253,
         246,
-        73,
+        98,
         0,
         0,
         0,

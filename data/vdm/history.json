@@ -1,0 +1,140 @@
+{
+  "source": "https://vdm.cprvbm.rs.gov.br/",
+  "generated_at_utc": "2026-12-24T07:26:21.597Z",
+  "retention": {
+    "daily_days": 366,
+    "hourly_snapshots": 720
+  },
+  "days": [
+    {
+      "date": "2026-12-18",
+      "entry": 44113,
+      "exit": 32241,
+      "total": 76354,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-19",
+      "entry": 43653,
+      "exit": 30860,
+      "total": 74513,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-20",
+      "entry": 33004,
+      "exit": 40759,
+      "total": 73763,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-21",
+      "entry": 35689,
+      "exit": 37509,
+      "total": 73198,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-22",
+      "entry": 38302,
+      "exit": 34560,
+      "total": 72862,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-23",
+      "entry": 51869,
+      "exit": 36789,
+      "total": 88658,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    },
+    {
+      "date": "2026-12-24",
+      "entry": 2826,
+      "exit": 1604,
+      "total": 4430,
+      "updated_at": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24"
+    }
+  ],
+  "snapshots": [
+    {
+      "captured_at_utc": "2026-12-24T07:26:21.519Z",
+      "reference_date": "2026-12-24",
+      "totals_7d": {
+        "entry": 249456,
+        "exit": 214322,
+        "total": 463778
+      },
+      "points": [
+        {
+          "local": "Tramandaí · ERS-030 km 90",
+          "via": "ERS-030 km 90",
+          "entry": 73022,
+          "exit": 73646,
+          "total": 146668,
+          "entry_speed_kmh": 70,
+          "exit_speed_kmh": 71,
+          "entry_status": "Lento",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Osório · ERS-389 km 01",
+          "via": "ERS-389 km 01",
+          "entry": 66232,
+          "exit": 54568,
+          "total": 120800,
+          "entry_speed_kmh": 73,
+          "exit_speed_kmh": 73,
+          "entry_status": "Normal",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Capivari do Sul · ERS-040 km 64",
+          "via": "ERS-040 km 64",
+          "entry": 33166,
+          "exit": 25639,
+          "total": 58805,
+          "entry_speed_kmh": 70,
+          "exit_speed_kmh": 71,
+          "entry_status": "Normal",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Terra de Areia · ERS-486 km 37",
+          "via": "ERS-486 km 37",
+          "entry": 44314,
+          "exit": 31713,
+          "total": 76027,
+          "entry_speed_kmh": 68,
+          "exit_speed_kmh": 70,
+          "entry_status": "Lento",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Maquiné · ERS-407 km 0",
+          "via": "ERS-407 km 0",
+          "entry": 32722,
+          "exit": 28756,
+          "total": 61478,
+          "entry_speed_kmh": 66,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        }
+      ],
+      "current_window": {
+        "start": "das 03:30 às 04:26",
+        "entry": 269,
+        "exit": 212,
+        "total": 481
+      }
+    }
+  ]
+}
