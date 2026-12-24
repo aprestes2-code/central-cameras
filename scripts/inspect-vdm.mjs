@@ -97,7 +97,7 @@ try {
     buttons: report.buttons.map(({tag,text,aria,href,onclick}) => ({tag,text,aria,href,onclick})),
     scripts: report.scripts.map(s => ({src:s.src,inlineLength:s.inline?.length ?? 0})),
     responseBodies: responseBodies.map(x => ({url:x.url,status:x.status,contentType:x.contentType,length:x.body.length,preview:x.body.slice(0,1500)})),
-    applicationScriptMatches: [...report.applicationScript.matchAll(/.{0,100}(?:\\/api\\/|fetch\\(|XMLHttpRequest|csv|export|histor|periodo).{0,160}/gi)].slice(0,100).map(m=>m[0])
+    applicationScriptMatches: [...report.applicationScript.matchAll(/api.{0,140}/gi)].slice(0,100).map(m=>m[0])
   }, null, 2));
   if (!response?.ok()) process.exitCode = 1;
 } finally {
