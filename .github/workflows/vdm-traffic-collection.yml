@@ -3,7 +3,7 @@ name: VDM traffic data collection
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "7 * * * *"
   push:
     branches: [main]
     paths:
