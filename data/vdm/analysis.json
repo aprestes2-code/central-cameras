@@ -1,0 +1,125 @@
+{
+  "source": "https://vdm.cprvbm.rs.gov.br/",
+  "generated_at_utc": "2026-12-24T07:29:11.532Z",
+  "captured_at_utc": "2026-12-24T07:29:11.434Z",
+  "reference_date": "2026-12-24",
+  "period": "18/12/2026 a 24/12/2026 · todos os locais",
+  "coverage": {
+    "days_available": 7,
+    "complete_days_used_for_peak": 6,
+    "current_day_excluded_from_peak": true,
+    "hourly_profile": "média por hora do dia no período consultado; não representa contagem de uma hora específica"
+  },
+  "totals": {
+    "entry": 249465,
+    "exit": 214331,
+    "total": 463796,
+    "entry_share_pct": 53.8
+  },
+  "peak_completed_day": {
+    "date": "2026-12-23",
+    "entry": 51869,
+    "exit": 36789,
+    "total": 88658
+  },
+  "peak_hours": [
+    {
+      "hour": 17,
+      "entry": 2288,
+      "exit": 2249,
+      "total": 4537
+    },
+    {
+      "hour": 16,
+      "entry": 2267,
+      "exit": 2143,
+      "total": 4410
+    },
+    {
+      "hour": 18,
+      "entry": 2237,
+      "exit": 2137,
+      "total": 4374
+    },
+    {
+      "hour": 15,
+      "entry": 2216,
+      "exit": 1999,
+      "total": 4215
+    },
+    {
+      "hour": 10,
+      "entry": 2350,
+      "exit": 1715,
+      "total": 4065
+    }
+  ],
+  "points": [
+    {
+      "local": "Tramandaí · ERS-030 km 90",
+      "via": "ERS-030 km 90",
+      "entry": 73027,
+      "exit": 73649,
+      "total": 146676,
+      "entry_share_pct": 49.8,
+      "directional_difference": -622,
+      "avg_speed_kmh": 70.5,
+      "entry_status": "Lento",
+      "exit_status": "Normal"
+    },
+    {
+      "local": "Osório · ERS-389 km 01",
+      "via": "ERS-389 km 01",
+      "entry": 66232,
+      "exit": 54571,
+      "total": 120803,
+      "entry_share_pct": 54.8,
+      "directional_difference": 11661,
+      "avg_speed_kmh": 73,
+      "entry_status": "Normal",
+      "exit_status": "Normal"
+    },
+    {
+      "local": "Terra de Areia · ERS-486 km 37",
+      "via": "ERS-486 km 37",
+      "entry": 44314,
+      "exit": 31715,
+      "total": 76029,
+      "entry_share_pct": 58.3,
+      "directional_difference": 12599,
+      "avg_speed_kmh": 69,
+      "entry_status": "Lento",
+      "exit_status": "Normal"
+    },
+    {
+      "local": "Maquiné · ERS-407 km 0",
+      "via": "ERS-407 km 0",
+      "entry": 32724,
+      "exit": 28756,
+      "total": 61480,
+      "entry_share_pct": 53.2,
+      "directional_difference": 3968,
+      "avg_speed_kmh": 68,
+      "entry_status": "Congestionado",
+      "exit_status": "Lento"
+    },
+    {
+      "local": "Capivari do Sul · ERS-040 km 64",
+      "via": "ERS-040 km 64",
+      "entry": 33168,
+      "exit": 25640,
+      "total": 58808,
+      "entry_share_pct": 56.4,
+      "directional_difference": 7528,
+      "avg_speed_kmh": 70.5,
+      "entry_status": "Normal",
+      "exit_status": "Normal"
+    }
+  ],
+  "caveats": [
+    "Contagens representam passagens nos sensores, não veículos únicos.",
+    "O dia de referência pode estar incompleto e foi excluído da identificação do dia de maior movimento.",
+    "O perfil horário é agregado pelo painel oficial e não permite atribuir uma hora de pico a uma data específica.",
+    "Os cinco pontos não devem ser somados como veículos únicos; um veículo pode passar por mais de um sensor."
+  ]
+}
