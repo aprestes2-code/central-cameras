@@ -1,0 +1,42 @@
+name: Public bus seat availability probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/probe-bus-seat-availability.mjs"
+      - ".github/workflows/bus-seat-availability-probe.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bus-seat-availability-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Inspect public ticket pages
+        run: node scripts/probe-bus-seat-availability.mjs
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bus-seat-probe-${{ github.run_id }}
+          path: artifacts/bus-seat-probe/
+          if-no-files-found: error
+          retention-days: 30
