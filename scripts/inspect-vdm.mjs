@@ -80,7 +80,8 @@ try {
   report.httpStatus = response?.status() ?? null;
   report.requests = requests;
   report.failedRequests = failures;
-  report.responseBodies = responseBodies;\n  report.applicationScript = await page.evaluate(async () => { const r = await fetch('/app.js?v=55'); return await r.text(); });
+  report.responseBodies = responseBodies;
+  report.applicationScript = await page.evaluate(async () => { const r = await fetch('/app.js?v=55'); return await r.text(); });
   await fs.writeFile(`${outDir}/inspection.json`, JSON.stringify(report, null, 2));
   await fs.writeFile(`${outDir}/network-summary.txt`, requests.map(x =>
     [x.method, x.status ?? '-', x.resourceType, x.contentType ?? '-', x.url, x.postData ?? ''].join(' | ')
