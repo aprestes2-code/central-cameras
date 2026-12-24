@@ -51,6 +51,7 @@ jobs:
             echo "No data changes to publish"
           else
             git commit -m "Publish latest VDM traffic snapshot"
+            git pull --rebase origin main
             git push
           fi
       - name: Upload raw data and validation manifest
