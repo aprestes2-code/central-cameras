@@ -1,0 +1,11 @@
+{
+  "name": "central-cameras-browser-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vdm:inspect": "node scripts/inspect-vdm.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
