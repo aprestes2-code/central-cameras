@@ -9,13 +9,13 @@ const targets = [
   },
   {
     id: 'expresso-sao-jose',
-    url: 'https://www.saojosebus.com.br/formulario-de-consulta-de-horarios',
+    url: 'https://saojose.clickbus.com.br/',
     operator: 'Expresso São José'
   },
   {
     id: 'ouro-e-prata-via-buson',
-    url: 'https://www.viacaoouroeprata.com.br/site/',
-    operator: 'Viação Ouro e Prata — site oficial'
+    url: 'https://www.viacaoouroeprata.com.br/passagem/PORTO-ALEGRE-RS',
+    operator: 'Viação Ouro e Prata — rota oficial Porto Alegre'
   }
 ];
 
