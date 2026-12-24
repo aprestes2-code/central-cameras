@@ -44,6 +44,21 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 .wall-note{font-size:12px;color:#aebacd;line-height:1.5;margin:10px 2px 0}
 .camera-card.focused{outline:2px solid #4ade80;outline-offset:2px}
 @media(max-width:700px){.wall-grid{grid-template-columns:1fr}.wall-head{align-items:flex-start}.camera-frame{aspect-ratio:16/9}}
+
+/* Módulo de inteligência de tráfego */
+.traffic-module{margin:22px 0 28px;border:1px solid #29415a;background:linear-gradient(145deg,#101c2b,#0d131d);border-radius:14px;padding:16px}
+.traffic-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.traffic-head h2{font-size:20px;margin:0}
+.traffic-actions{display:flex;flex-wrap:wrap;gap:9px}
+.traffic-actions a{display:inline-block;border:1px solid #3b5878;background:#17283b;border-radius:8px;padding:9px 12px;text-decoration:none;font-size:13px;font-weight:700}
+.traffic-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
+.traffic-point{background:#111a26;border:1px solid #27384b;border-radius:10px;padding:11px;min-width:0}
+.traffic-point strong{display:block;font-size:13px;margin-bottom:5px}
+.traffic-point span{font-size:12px;color:#aebacd;line-height:1.45}
+.traffic-note{font-size:12px;color:#aebacd;line-height:1.55;margin:12px 0 0}
+@media(max-width:850px){.traffic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.traffic-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -103,7 +118,30 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
   </div>
   <p class="wall-note">Os dois primeiros quadros agora usam players de vídeo incorporáveis: CouchTourist para Xangri-Lá e YouTube para Capão da Canoa. O segundo player inicia sem som para atender às regras de autoplay dos navegadores; toque no ícone de áudio se desejar som. Cidreira permanece identificada como indisponível. Torres/Passo de Torres abre no site do operador. Não há recarga periódica dos players, para não interromper a transmissão.</p>
 </section>
-\n<section class="grid">
+\n
+<section class="traffic-module" aria-label="Inteligência de tráfego rodoviário">
+  <div class="traffic-head">
+    <div>
+      <h2>Inteligência de tráfego · acessos ao litoral</h2>
+      <div class="sub">Dados públicos do Comando Rodoviário da Brigada Militar · CRBM</div>
+    </div>
+    <div class="traffic-actions">
+      <a href="https://vdm.cprvbm.rs.gov.br/" target="_blank" rel="noopener">Abrir painel VDM</a>
+      <a href="https://www.daer.rs.gov.br/cameras-de-monitoramento" target="_blank" rel="noopener">Câmeras do DAER</a>
+    </div>
+  </div>
+  <p>Consulte o fluxo de veículos, o histórico por período, a distribuição horária e a velocidade dos trechos monitorados. O painel oficial disponibiliza exportação dos dados selecionados em CSV e relatório PDF.</p>
+  <div class="traffic-grid">
+    <div class="traffic-point"><strong>ERS-040 · km 64</strong><span>Capivari do Sul<br>Ponto de contagem do CRBM</span></div>
+    <div class="traffic-point"><strong>ERS-389 · km 01</strong><span>Osório<br>Acesso ao litoral</span></div>
+    <div class="traffic-point"><strong>ERS-030 · km 93</strong><span>Tramandaí<br>Acesso urbano e litoral</span></div>
+    <div class="traffic-point"><strong>ERS-407 · km 00</strong><span>Maquiné<br>Acesso regional</span></div>
+    <div class="traffic-point"><strong>ERS-486 · km 37</strong><span>Terra de Areia<br>Ligação com o litoral</span></div>
+  </div>
+  <p class="traffic-note"><strong>Integridade dos dados:</strong> esta seção ainda não apresenta contagens próprias nem atualiza indicadores automaticamente. Os números e relatórios devem ser consultados no painel oficial. A integração automática será ativada somente após validar a fonte de dados, o método de extração e os horários de atualização.</p>
+</section>
+
+<section class="grid">
 <article class="card">
 <h2>01 — Torres Ao Vivo</h2>
 <div class="meta">Torres e Passo de Torres · rede de câmeras públicas do operador</div>
