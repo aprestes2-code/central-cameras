@@ -97,7 +97,7 @@ try {
     buttons: report.buttons.map(({tag,text,aria,href,onclick}) => ({tag,text,aria,href,onclick})),
     scripts: report.scripts.map(s => ({src:s.src,inlineLength:s.inline?.length ?? 0})),
     responseBodies: responseBodies.map(x => ({url:x.url,status:x.status,contentType:x.contentType,length:x.body.length,preview:x.body.slice(0,1500)})),
-    applicationScriptMatches: ['api/csv?', 'api/metricas?', 'api/pdf?', 'api/imprensa?'].map(k => { const i = report.applicationScript.indexOf(k); return { key:k, index:i, context:i >= 0 ? report.applicationScript.slice(Math.max(0,i-900), i+500) : null }; })
+    applicationScriptMatches: ['function lerFiltros', 'function salvarNaUrl', 'api/csv?', 'api/metricas?', 'api/pdf?'].map(k => { const i = report.applicationScript.indexOf(k); return { key:k, index:i, context:i >= 0 ? report.applicationScript.slice(Math.max(0,i-900), i+500) : null }; })
   }, null, 2));
   if (!response?.ok()) process.exitCode = 1;
 } finally {
