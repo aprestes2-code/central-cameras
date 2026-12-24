@@ -9,13 +9,13 @@ const targets = [
   },
   {
     id: 'expresso-sao-jose',
-    url: 'https://www.saojosebus.com.br/',
+    url: 'https://www.saojosebus.com.br/formulario-de-consulta-de-horarios',
     operator: 'Expresso São José'
   },
   {
     id: 'ouro-e-prata-via-buson',
-    url: 'https://www.buson.com.br/passagem-de-onibus/porto-alegre-rs/tramandai-rs',
-    operator: 'Ouro e Prata (quando listada na rota)'
+    url: 'https://www.viacaoouroeprata.com.br/site/',
+    operator: 'Viação Ouro e Prata — site oficial'
   }
 ];
 
@@ -73,6 +73,7 @@ try {
         label: (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || '').trim().slice(0, 120)
       })));
       record.seat_terms_found = /poltrona|assento|lugares disponíveis|assentos livres|mapa de assentos/i.test(record.body_text);
+      record.body_excerpt = record.body_text.slice(0, 4500);
       record.network = network.slice(-250);
     } catch (error) {
       record.error = String(error?.message || error);
@@ -100,6 +101,7 @@ console.log(JSON.stringify({
     http_status: item.http_status ?? null,
     title: item.title ?? null,
     seat_terms_found: item.seat_terms_found ?? false,
+    excerpt: item.body_excerpt ?? item.body_text?.slice(0, 1200) ?? '',
     error: item.error ?? null,
     network_responses: item.network?.length ?? 0
   }))
