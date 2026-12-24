@@ -183,6 +183,24 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
     <div class="vdm-subhead">Histórico acumulado · últimos 30 dias</div>
     <div class="vdm-history-chart" id="vdm-history-chart" aria-label="Histórico acumulado de tráfego dos últimos 30 dias"></div>
     <p class="vdm-history-caption" id="vdm-history-caption">O histórico será preenchido progressivamente pelas coletas horárias. Dias sem dados anteriores à implantação não serão estimados.</p>
+    <div class="vdm-subhead">Análise comparativa · período consultado</div>
+    <div class="vdm-kpis" id="vdm-analysis-kpis">
+      <div class="vdm-kpi"><span>Dia completo de maior fluxo</span><strong>—</strong></div>
+      <div class="vdm-kpi"><span>Horário médio de pico</span><strong>—</strong></div>
+      <div class="vdm-kpi"><span>Acessos analisados</span><strong>5</strong></div>
+      <div class="vdm-kpi"><span>Participação das entradas</span><strong>—</strong></div>
+    </div>
+    <div class="vdm-subhead">Faixas horárias de maior movimento · perfil médio</div>
+    <div class="vdm-table-wrap"><table class="vdm-table">
+      <thead><tr><th>Faixa</th><th>Entradas</th><th>Saídas</th><th>Total médio</th></tr></thead>
+      <tbody id="vdm-peak-hours"><tr><td colspan="4">Aguardando análise…</td></tr></tbody>
+    </table></div>
+    <div class="vdm-subhead">Ranking dos acessos · volume de passagens</div>
+    <div class="vdm-table-wrap"><table class="vdm-table">
+      <thead><tr><th>Posição</th><th>Ponto</th><th>Entradas</th><th>Saídas</th><th>Total</th><th>Saldo E−S</th></tr></thead>
+      <tbody id="vdm-ranking"><tr><td colspan="6">Aguardando análise…</td></tr></tbody>
+    </table></div>
+    <p class="vdm-history-caption" id="vdm-analysis-caveat">O perfil horário é agregado pelo painel oficial. O dia atual, ainda incompleto, não é usado para determinar o maior dia completo.</p>
     <p class="vdm-state" id="vdm-state">Os dados serão exibidos após a primeira publicação automática. A coleta roda de hora em hora; os valores têm o horário de captura indicado acima.</p>
     <div class="traffic-actions"><a href="./data/vdm/historico-7-dias.csv" target="_blank" rel="noopener">Baixar histórico CSV</a><a href="https://vdm.cprvbm.rs.gov.br/" target="_blank" rel="noopener">Abrir painel oficial</a></div>
   </section>
@@ -342,6 +360,29 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         document.getElementById('vdm-history-caption').textContent = 'Arquivo histórico: '+days.length+' dias com registro e '+snapshots.length+' coletas horárias preservadas (limite de 720). As barras mostram entradas (verde) e saídas (azul). Última atualização do arquivo: '+new Date(history.generated_at_utc).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'})+'.';
       } else {
         document.getElementById('vdm-history-caption').textContent = 'Histórico acumulado ainda não publicado. Os registros serão criados pela próxima coleta automática.';
+      }
+      const analysisResponse = await fetch('./data/vdm/analysis.json?v=' + Date.now(), { cache: 'no-store' });
+      if (analysisResponse.ok) {
+        const analysis = await analysisResponse.json();
+        const peakDay = analysis.peak_completed_day;
+        const peakHours = analysis.peak_hours || [];
+        const topHour = peakHours[0];
+        document.getElementById('vdm-analysis-kpis').innerHTML = [
+          ['Dia completo de maior fluxo', peakDay ? safe(peakDay.date.slice(8,10)+'/'+peakDay.date.slice(5,7)) : '—'],
+          ['Faixa horária mais intensa', topHour ? String(topHour.hour).padStart(2,'0')+':00–'+String((topHour.hour+1)%24).padStart(2,'0')+':00' : '—'],
+          ['Acessos analisados', String((analysis.points||[]).length)],
+          ['Participação das entradas', analysis.totals?.entry_share_pct != null ? analysis.totals.entry_share_pct.toLocaleString('pt-BR')+'%' : '—']
+        ].map(([label,value]) => '<div class="vdm-kpi"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+        document.getElementById('vdm-peak-hours').innerHTML = peakHours.slice(0,5).map(item =>
+          '<tr><td>'+String(item.hour).padStart(2,'0')+':00–'+String((item.hour+1)%24).padStart(2,'0')+':00</td><td>'+fmt(item.entry)+'</td><td>'+fmt(item.exit)+'</td><td>'+fmt(item.total)+'</td></tr>'
+        ).join('') || '<tr><td colspan="4">Perfil horário indisponível.</td></tr>';
+        document.getElementById('vdm-ranking').innerHTML = (analysis.points||[]).map((point,index) =>
+          '<tr><td>'+(index+1)+'º</td><td>'+safe(point.local)+'</td><td>'+fmt(point.entry)+'</td><td>'+fmt(point.exit)+'</td><td>'+fmt(point.total)+'</td><td>'+fmt(point.directional_difference)+'</td></tr>'
+        ).join('') || '<tr><td colspan="6">Sem pontos para comparar.</td></tr>';
+        const caveats = analysis.caveats || [];
+        document.getElementById('vdm-analysis-caveat').textContent = caveats.join(' ');
+      } else {
+        document.getElementById('vdm-analysis-caveat').textContent = 'Relatório comparativo ainda não publicado; será gerado pela próxima coleta.';
       }
       const series = m.serie || {};
       const labels = series.rotulos || [];
