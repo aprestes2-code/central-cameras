@@ -13,7 +13,7 @@ on:
       - ".github/workflows/vdm-traffic-collection.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: vdm-traffic-collection
@@ -36,6 +36,21 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Collect official VDM data
         run: node scripts/collect-vdm.mjs
+      - name: Publish latest snapshot for the Central
+        run: |
+          mkdir -p data/vdm
+          cp artifacts/vdm-collection/manifest.json data/vdm/latest.json
+          cp artifacts/vdm-collection/historico-ultimos-7-dias.csv data/vdm/historico-7-dias.csv
+          cp artifacts/vdm-collection/agora.json data/vdm/agora.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vdm/
+          if git diff --cached --quiet; then
+            echo "No data changes to publish"
+          else
+            git commit -m "Publish latest VDM traffic snapshot"
+            git push
+          fi
       - name: Upload raw data and validation manifest
         if: always()
         uses: actions/upload-artifact@v4
