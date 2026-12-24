@@ -59,6 +59,28 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){.traffic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.traffic-grid{grid-template-columns:1fr}}
 
+
+/* Dados VDM publicados pela coleta automática */
+.vdm-live{margin:14px 0;padding:14px;border:1px solid #31506b;border-radius:12px;background:#0b1420}
+.vdm-live-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.vdm-live-head strong{font-size:15px}.vdm-updated{font-size:11px;color:#9fb0c5}
+.vdm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vdm-kpi{padding:11px;background:#111e2c;border:1px solid #293b50;border-radius:9px;min-width:0}
+.vdm-kpi span{display:block;color:#aebacd;font-size:11px}.vdm-kpi strong{display:block;font-size:clamp(17px,2.5vw,24px);margin-top:4px;font-variant-numeric:tabular-nums}
+.vdm-subhead{font-size:13px;font-weight:750;margin:16px 0 8px}
+.vdm-table-wrap{overflow-x:auto}
+.vdm-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+.vdm-table th,.vdm-table td{padding:9px 8px;text-align:right;border-bottom:1px solid #263548;white-space:nowrap}
+.vdm-table th:first-child,.vdm-table td:first-child{text-align:left}
+.vdm-table th{color:#aebacd;font-weight:650}
+.vdm-state{font-size:11px;color:#9fb0c5;margin-top:10px;line-height:1.5}
+.vdm-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;min-height:116px}
+.vdm-day{display:flex;flex-direction:column;justify-content:end;gap:5px;min-width:0;text-align:center;font-size:10px;color:#aebacd}
+.vdm-bars{height:82px;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid #40516a}
+.vdm-bar{width:35%;min-height:2px;border-radius:3px 3px 0 0;background:#4ade80}
+.vdm-bar.out{background:#60a5fa}
+@media(max-width:650px){.vdm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vdm-live{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -131,6 +153,27 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
     </div>
   </div>
   <p>Consulte o fluxo de veículos, o histórico por período, a distribuição horária e a velocidade dos trechos monitorados. O painel oficial disponibiliza exportação dos dados selecionados em CSV e relatório PDF.</p>
+  <section class="vdm-live" aria-label="Indicadores automáticos do painel VDM">
+    <div class="vdm-live-head">
+      <strong>Indicadores automáticos · CRBM/VDM</strong>
+      <span class="vdm-updated" id="vdm-updated">Carregando última coleta validada…</span>
+    </div>
+    <div class="vdm-kpis" id="vdm-kpis">
+      <div class="vdm-kpi"><span>Entradas · 7 dias</span><strong>—</strong></div>
+      <div class="vdm-kpi"><span>Saídas · 7 dias</span><strong>—</strong></div>
+      <div class="vdm-kpi"><span>Total · 7 dias</span><strong>—</strong></div>
+      <div class="vdm-kpi"><span>Última janela · veículos</span><strong>—</strong></div>
+    </div>
+    <div class="vdm-subhead">Fluxo por ponto de contagem · últimos 7 dias</div>
+    <div class="vdm-table-wrap"><table class="vdm-table">
+      <thead><tr><th>Ponto</th><th>Entrada</th><th>Saída</th><th>Total</th><th>Vel. média E/S</th><th>Situação</th></tr></thead>
+      <tbody id="vdm-points"><tr><td colspan="6">Aguardando dados publicados…</td></tr></tbody>
+    </table></div>
+    <div class="vdm-subhead">Evolução diária · entradas e saídas</div>
+    <div class="vdm-chart" id="vdm-chart" aria-label="Gráfico diário de entradas e saídas"></div>
+    <p class="vdm-state" id="vdm-state">Os dados serão exibidos após a primeira publicação automática. A coleta roda de hora em hora; os valores têm o horário de captura indicado acima.</p>
+    <div class="traffic-actions"><a href="./data/vdm/historico-7-dias.csv" target="_blank" rel="noopener">Baixar histórico CSV</a><a href="https://vdm.cprvbm.rs.gov.br/" target="_blank" rel="noopener">Abrir painel oficial</a></div>
+  </section>
   <div class="traffic-grid">
     <div class="traffic-point"><strong>ERS-040 · km 64</strong><span>Capivari do Sul<br>Ponto de contagem do CRBM</span></div>
     <div class="traffic-point"><strong>ERS-389 · km 01</strong><span>Osório<br>Acesso ao litoral</span></div>
@@ -242,5 +285,56 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
   });
 })();
 </script>
+
+<script>
+(() => {
+  const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  async function loadVdm() {
+    const updated = document.getElementById('vdm-updated');
+    try {
+      const response = await fetch('./data/vdm/latest.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      const m = data.metricas || {};
+      const a = data.agora || {};
+      const locais = Array.isArray(m.locais) ? m.locais : [];
+      const captured = data.captured_at_utc ? new Date(data.captured_at_utc) : null;
+      updated.textContent = 'Coleta: ' + (captured && !isNaN(captured) ? captured.toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}) : 'horário indisponível') + ' · referência ' + safe(data.reference_date || '—');
+      const kpis = document.getElementById('vdm-kpis');
+      kpis.innerHTML = [
+        ['Entradas · 7 dias',fmt(m.entrada)],
+        ['Saídas · 7 dias',fmt(m.saida)],
+        ['Total · 7 dias',fmt(m.total)],
+        ['Janela atual · veículos',fmt((a.regiao||{}).total)]
+      ].map(([label,value]) => '<div class="vdm-kpi"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+      const tbody = document.getElementById('vdm-points');
+      tbody.innerHTML = locais.map(p => {
+        const te = p.transito?.entrada || {}, ts = p.transito?.saida || {};
+        const speeds = [te.vel_media,ts.vel_media].filter(v => Number.isFinite(Number(v)));
+        const speed = speeds.length ? speeds.map(v => fmt(v)+' km/h').join(' / ') : '—';
+        const status = [te.situacao,ts.situacao].filter(Boolean).join(' / ') || 'Sem informação';
+        return '<tr><td>'+safe(p.local)+'</td><td>'+fmt(p.entrada)+'</td><td>'+fmt(p.saida)+'</td><td>'+fmt(p.total)+'</td><td>'+speed+'</td><td>'+safe(status)+'</td></tr>';
+      }).join('') || '<tr><td colspan="6">Sem pontos disponíveis na resposta.</td></tr>';
+      const series = m.serie || {};
+      const labels = series.rotulos || [];
+      const ins = series.entrada || [], outs = series.saida || [];
+      const max = Math.max(1,...ins,...outs);
+      document.getElementById('vdm-chart').innerHTML = labels.map((day,i) => {
+        const h1 = Math.max(2,Math.round((Number(ins[i]||0)/max)*78));
+        const h2 = Math.max(2,Math.round((Number(outs[i]||0)/max)*78));
+        return '<div class="vdm-day"><div class="vdm-bars"><span class="vdm-bar" style="height:'+h1+'px" title="Entrada: '+fmt(ins[i])+'"></span><span class="vdm-bar out" style="height:'+h2+'px" title="Saída: '+fmt(outs[i])+'"></span></div><span>'+safe(day.slice(5).split('-').reverse().join('/'))+'</span></div>';
+      }).join('');
+      document.getElementById('vdm-state').textContent = 'Período: '+safe(m.filtro?.descricao || 'últimos 7 dias')+'. Janela atual do painel: '+safe(a.janela || 'não informada')+'. Verde = entradas; azul = saídas. Contagens são passagens nos sensores, não veículos únicos.';
+    } catch (error) {
+      updated.textContent = 'Dados automáticos indisponíveis nesta consulta';
+      document.getElementById('vdm-state').textContent = 'Não foi possível carregar o último snapshot publicado ('+error.message+'). Consulte o painel oficial; não serão exibidos valores presumidos.';
+    }
+  }
+  loadVdm();
+  setInterval(loadVdm, 5 * 60 * 1000);
+})();
+</script>
+
 </body>
 </html>
