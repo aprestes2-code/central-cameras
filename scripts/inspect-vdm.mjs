@@ -81,13 +81,40 @@ try {
   report.requests = requests;
   report.failedRequests = failures;
   report.responseBodies = responseBodies;
+  await fs.writeFile(`${outDir}/historical-metrics-preview.txt`, report.historicalTest.metricsPreview || '');
+  await fs.writeFile(`${outDir}/historical-export-preview.csv`, report.historicalTest.csvPreview || '');
   report.applicationScript = await page.evaluate(async () => { const r = await fetch('/app.js?v=55'); return await r.text(); });
+  report.historicalTest = await page.evaluate(async () => {
+    const meta = await fetch('/api/meta', { cache: 'no-store' }).then(r => r.json());
+    const end = new Date(meta.hoje + 'T12:00:00');
+    const start = new Date(end); start.setDate(start.getDate() - 6);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const q = new URLSearchParams({ de: iso(start), ate: meta.hoje, h0: '00:00', h1: '24:00' });
+    const [mr, cr] = await Promise.all([
+      fetch('/api/metricas?' + q.toString(), { cache: 'no-store' }),
+      fetch('/api/csv?' + q.toString(), { cache: 'no-store' })
+    ]);
+    const metricsText = await mr.text();
+    const csvText = await cr.text();
+    return {
+      meta,
+      query: q.toString(),
+      metricsStatus: mr.status,
+      metricsContentType: mr.headers.get('content-type'),
+      metricsPreview: metricsText.slice(0, 5000),
+      csvStatus: cr.status,
+      csvContentType: cr.headers.get('content-type'),
+      csvDisposition: cr.headers.get('content-disposition'),
+      csvPreview: csvText.slice(0, 3000),
+      csvLength: csvText.length
+    };
+  });
   await fs.writeFile(`${outDir}/inspection.json`, JSON.stringify(report, null, 2));
   await fs.writeFile(`${outDir}/network-summary.txt`, requests.map(x =>
     [x.method, x.status ?? '-', x.resourceType, x.contentType ?? '-', x.url, x.postData ?? ''].join(' | ')
   ).join('\\n'));
   await page.screenshot({ path: `${outDir}/panel.png`, fullPage: true });
-  console.log('VDM NETWORK DETAILS');
+  console.log('VDM NETWORK DETAILS');\n  console.log('HISTORICAL API TEST ' + JSON.stringify(report.historicalTest, null, 2));
   console.log(JSON.stringify({
     status: report.httpStatus,
     title: report.title,
