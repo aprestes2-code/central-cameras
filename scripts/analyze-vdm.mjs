@@ -41,6 +41,23 @@ const points = (metrics.locais || []).map(point => {
     exit_status: point.transito?.saida?.situacao ?? 'Sem informação'
   };
 }).sort((a,b)=>b.total-a.total);
+const currentWindow = latest.agora?.regiao || {};
+const metricsLastHour = metrics.ultima_hora || {};
+const windowComparison = {
+  current_window_label: latest.agora?.janela ?? null,
+  current_window_minutes: Number(currentWindow.minutos ?? currentWindow.vpm_minutos ?? 0) || null,
+  current_window_entry: Number(currentWindow.entrada ?? 0),
+  current_window_exit: Number(currentWindow.saida ?? 0),
+  current_window_total: Number(currentWindow.total ?? (Number(currentWindow.entrada ?? 0) + Number(currentWindow.saida ?? 0))),
+  metrics_last_hour_entry: Number(metricsLastHour.entrada ?? 0),
+  metrics_last_hour_exit: Number(metricsLastHour.saida ?? 0),
+  metrics_last_hour_total: Number(metricsLastHour.entrada ?? 0) + Number(metricsLastHour.saida ?? 0),
+  comparable: false,
+  note: 'Os campos vêm de respostas distintas do VDM e não devem ser tratados como a mesma janela até que a semântica e os horários de referência sejam confirmados.'
+};
+windowComparison.entry_difference = windowComparison.current_window_entry - windowComparison.metrics_last_hour_entry;
+windowComparison.exit_difference = windowComparison.current_window_exit - windowComparison.metrics_last_hour_exit;
+windowComparison.total_difference = windowComparison.current_window_total - windowComparison.metrics_last_hour_total;
 const report = {
   source: latest.source,
   generated_at_utc: new Date().toISOString(),
@@ -53,6 +70,7 @@ const report = {
     current_day_excluded_from_peak: true,
     hourly_profile: 'perfil agregado por hora do dia no período consultado; não representa contagem de uma hora específica'
   },
+  window_comparison: windowComparison,
   totals: {
     entry: Number(metrics.entrada || 0),
     exit: Number(metrics.saida || 0),
@@ -66,7 +84,8 @@ const report = {
     'Contagens representam passagens nos sensores, não veículos únicos.',
     'O dia de referência pode estar incompleto e foi excluído da identificação do dia de maior movimento.',
     'O perfil horário é agregado pelo painel oficial e não permite atribuir uma hora de pico a uma data específica.',
-    'Os cinco pontos não devem ser somados como veículos únicos; um veículo pode passar por mais de um sensor.'
+    'Os cinco pontos não devem ser somados como veículos únicos; um veículo pode passar por mais de um sensor.',
+    'A janela atual de agora.regiao e metricas.ultima_hora são campos de respostas distintas e não devem ser comparados como equivalentes sem validação da janela temporal.'
   ]
 };
 await fs.writeFile('data/vdm/analysis.json', JSON.stringify(report, null, 2) + '\n');
