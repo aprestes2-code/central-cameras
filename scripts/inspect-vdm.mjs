@@ -80,7 +80,7 @@ try {
   report.httpStatus = response?.status() ?? null;
   report.requests = requests;
   report.failedRequests = failures;
-  report.responseBodies = responseBodies;
+  report.responseBodies = responseBodies;\n  report.applicationScript = await page.evaluate(async () => { const r = await fetch('/app.js?v=55'); return await r.text(); });
   await fs.writeFile(`${outDir}/inspection.json`, JSON.stringify(report, null, 2));
   await fs.writeFile(`${outDir}/network-summary.txt`, requests.map(x =>
     [x.method, x.status ?? '-', x.resourceType, x.contentType ?? '-', x.url, x.postData ?? ''].join(' | ')
@@ -95,7 +95,7 @@ try {
     fields: report.fields,
     buttons: report.buttons.map(({tag,text,aria,href,onclick}) => ({tag,text,aria,href,onclick})),
     scripts: report.scripts.map(s => ({src:s.src,inlineLength:s.inline?.length ?? 0})),
-    responseBodies: responseBodies.map(x => ({url:x.url,status:x.status,contentType:x.contentType,length:x.body.length,preview:x.body.slice(0,1500)}))
+    responseBodies: responseBodies.map(x => ({url:x.url,status:x.status,contentType:x.contentType,length:x.body.length,preview:x.body.slice(0,1500)})),\n    applicationScriptMatches: [...report.applicationScript.matchAll(/.{0,100}(?:\\/api\\/|fetch\\(|XMLHttpRequest|csv|export|histor|periodo).{0,160}/gi)].slice(0,100).map(m=>m[0])
   }, null, 2));
   if (!response?.ok()) process.exitCode = 1;
 } finally {
