@@ -211,6 +211,13 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
       <tbody id="vdm-ranking"><tr><td colspan="6">Aguardando análise…</td></tr></tbody>
     </table></div>
 
+    <div class="vdm-subhead">Auditoria das janelas temporais</div>
+    <div class="vdm-table-wrap"><table class="vdm-table">
+      <thead><tr><th>Fonte</th><th>Janela declarada</th><th>Entradas</th><th>Saídas</th><th>Total</th></tr></thead>
+      <tbody id="vdm-window-audit"><tr><td colspan="5">Aguardando diagnóstico temporal…</td></tr></tbody>
+    </table></div>
+    <p class="vdm-history-caption" id="vdm-window-note">As janelas só serão comparadas quando o VDM confirmar que usam o mesmo intervalo de medição.</p>
+
     <section class="ids-panel" aria-label="Inteligência de Deslocamento entre Sensores">
       <div class="ids-head"><strong>Inteligência de Deslocamento entre Sensores · IDS</strong><span class="ids-badge" id="ids-status">Base temporal em formação</span></div>
       <p>A IDS compara variações de passagens entre sensores conectados por rodovias, respeitando o sentido de circulação e a janela estimada de viagem. Um aumento posterior no sensor seguinte pode indicar continuidade de parte do fluxo observado no primeiro.</p>
@@ -413,6 +420,18 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         document.getElementById('vdm-ranking').innerHTML = (analysis.points||[]).map((point,index) =>
           '<tr><td>'+(index+1)+'º</td><td>'+safe(point.local)+'</td><td>'+fmt(point.entry)+'</td><td>'+fmt(point.exit)+'</td><td>'+fmt(point.total)+'</td><td>'+fmt(point.directional_difference)+'</td></tr>'
         ).join('') || '<tr><td colspan="6">Sem pontos para comparar.</td></tr>';
+        const windowAudit = analysis.window_comparison;
+        const auditBody = document.getElementById('vdm-window-audit');
+        const auditNote = document.getElementById('vdm-window-note');
+        if (windowAudit && auditBody) {
+          auditBody.innerHTML = [
+            ['Janela atual · agora.regiao', windowAudit.current_window_label || 'Não informada', windowAudit.current_window_entry, windowAudit.current_window_exit, windowAudit.current_window_total],
+            ['Métrica · ultima_hora', 'Semântica temporal a confirmar', windowAudit.metrics_last_hour_entry, windowAudit.metrics_last_hour_exit, windowAudit.metrics_last_hour_total]
+          ].map(row => '<tr><td>'+safe(row[0])+'</td><td>'+safe(row[1])+'</td><td>'+fmt(row[2])+'</td><td>'+fmt(row[3])+'</td><td>'+fmt(row[4])+'</td></tr>').join('');
+          auditNote.textContent = windowAudit.note || 'Não comparar as duas fontes até confirmar a equivalência das janelas.';
+        } else if (auditBody) {
+          auditBody.innerHTML = '<tr><td colspan="5">Diagnóstico temporal ainda não publicado. Será gerado pela próxima análise automática.</td></tr>';
+        }
         const caveats = analysis.caveats || [];
         document.getElementById('vdm-analysis-caveat').textContent = caveats.join(' ');
       } else {
