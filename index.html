@@ -81,6 +81,15 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
 .vdm-bar.out{background:#60a5fa}
 @media(max-width:650px){.vdm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vdm-live{padding:11px}}
 
+
+.vdm-history-chart{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;align-items:end;min-height:130px}
+.vdm-history-day{display:flex;flex-direction:column;justify-content:end;gap:5px;min-width:0;text-align:center;font-size:9px;color:#aebacd}
+.vdm-history-bars{height:92px;display:flex;align-items:end;justify-content:center;gap:2px;border-bottom:1px solid #40516a}
+.vdm-history-bar{width:42%;min-height:1px;border-radius:2px 2px 0 0;background:#4ade80}
+.vdm-history-bar.out{background:#60a5fa}
+.vdm-history-caption{font-size:11px;color:#9fb0c5;line-height:1.5;margin-top:7px}
+@media(max-width:650px){.vdm-history-chart{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.vdm-history-bars{height:75px}}
+
 </style>
 </head>
 <body>
@@ -171,6 +180,9 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
     </table></div>
     <div class="vdm-subhead">Evolução diária · entradas e saídas</div>
     <div class="vdm-chart" id="vdm-chart" aria-label="Gráfico diário de entradas e saídas"></div>
+    <div class="vdm-subhead">Histórico acumulado · últimos 30 dias</div>
+    <div class="vdm-history-chart" id="vdm-history-chart" aria-label="Histórico acumulado de tráfego dos últimos 30 dias"></div>
+    <p class="vdm-history-caption" id="vdm-history-caption">O histórico será preenchido progressivamente pelas coletas horárias. Dias sem dados anteriores à implantação não serão estimados.</p>
     <p class="vdm-state" id="vdm-state">Os dados serão exibidos após a primeira publicação automática. A coleta roda de hora em hora; os valores têm o horário de captura indicado acima.</p>
     <div class="traffic-actions"><a href="./data/vdm/historico-7-dias.csv" target="_blank" rel="noopener">Baixar histórico CSV</a><a href="https://vdm.cprvbm.rs.gov.br/" target="_blank" rel="noopener">Abrir painel oficial</a></div>
   </section>
@@ -316,6 +328,21 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         const status = [te.situacao,ts.situacao].filter(Boolean).join(' / ') || 'Sem informação';
         return '<tr><td>'+safe(p.local)+'</td><td>'+fmt(p.entrada)+'</td><td>'+fmt(p.saida)+'</td><td>'+fmt(p.total)+'</td><td>'+speed+'</td><td>'+safe(status)+'</td></tr>';
       }).join('') || '<tr><td colspan="6">Sem pontos disponíveis na resposta.</td></tr>';
+      const historyResponse = await fetch('./data/vdm/history.json?v=' + Date.now(), { cache: 'no-store' });
+      if (historyResponse.ok) {
+        const history = await historyResponse.json();
+        const days = (history.days || []).slice(-30);
+        const maxDaily = Math.max(1, ...days.map(day => Math.max(Number(day.entry || 0), Number(day.exit || 0))));
+        document.getElementById('vdm-history-chart').innerHTML = days.map(day => {
+          const hIn = Math.max(1, Math.round(Number(day.entry || 0) / maxDaily * 88));
+          const hOut = Math.max(1, Math.round(Number(day.exit || 0) / maxDaily * 88));
+          return '<div class="vdm-history-day"><div class="vdm-history-bars"><span class="vdm-history-bar" style="height:'+hIn+'px" title="Entrada: '+fmt(day.entry)+'"></span><span class="vdm-history-bar out" style="height:'+hOut+'px" title="Saída: '+fmt(day.exit)+'"></span></div><span>'+safe(day.date.slice(8,10)+'/'+day.date.slice(5,7))+'</span></div>';
+        }).join('');
+        const snapshots = history.snapshots || [];
+        document.getElementById('vdm-history-caption').textContent = 'Arquivo histórico: '+days.length+' dias com registro e '+snapshots.length+' coletas horárias preservadas (limite de 720). As barras mostram entradas (verde) e saídas (azul). Última atualização do arquivo: '+new Date(history.generated_at_utc).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'})+'.';
+      } else {
+        document.getElementById('vdm-history-caption').textContent = 'Histórico acumulado ainda não publicado. Os registros serão criados pela próxima coleta automática.';
+      }
       const series = m.serie || {};
       const labels = series.rotulos || [];
       const ins = series.entrada || [], outs = series.saida || [];
