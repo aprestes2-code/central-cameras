@@ -197,7 +197,8 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
     <div class="vdm-map-legend"><span><i class="vdm-map-swatch in"></i>Entrada · vermelho</span><span><i class="vdm-map-swatch out"></i>Saída · azul</span></div>
     <div id="vdm-direction-map" class="vdm-direction-map" role="img" aria-label="Mapa dos sentidos de entrada e saída nos cinco sensores VDM"></div>
     <p class="vdm-history-caption" id="vdm-direction-map-note">As linhas usam os trajetos e sentidos publicados pelo VDM. Os números indicam passagens na janela atual, não veículos únicos.</p>
-    <div class="vdm-subhead">Fluxo por ponto de contagem · últimos 7 dias</div>
+    <div class="vdm-subhead" id="vdm-period-heading">Fluxo por ponto de contagem · período consultado</div>
+    <p class="vdm-history-caption" id="vdm-period-note">O dia de referência pode estar incompleto; os totais do período incluem apenas o movimento registrado até a última coleta.</p>
     <div class="vdm-table-wrap"><table class="vdm-table">
       <thead><tr><th>Ponto</th><th>Entrada</th><th>Saída</th><th>Total</th><th>Vel. média E/S</th><th>Situação</th></tr></thead>
       <tbody id="vdm-points"><tr><td colspan="6">Aguardando dados publicados…</td></tr></tbody>
@@ -381,12 +382,21 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
       const a = data.agora || {};
       const locais = Array.isArray(m.locais) ? m.locais : [];
       const captured = data.captured_at_utc ? new Date(data.captured_at_utc) : null;
-      updated.textContent = 'Coleta: ' + (captured && !isNaN(captured) ? captured.toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}) : 'horário indisponível') + ' · referência ' + safe(data.reference_date || '—');
+      const refDate = data.reference_date || '';
+      const ref = refDate ? new Date(refDate + 'T12:00:00') : null;
+      const refLabel = ref && !isNaN(ref) ? ref.toLocaleDateString('pt-BR') : '—';
+      const captureLabel = captured && !isNaN(captured) ? captured.toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'}) : 'horário indisponível';
+      updated.textContent = 'Coleta: ' + captureLabel + ' · referência ' + refLabel + ' (dia parcial)';
+      const periodLabel = (m.filtro?.descricao || 'últimos 7 dias') + ' · inclui ' + refLabel + ' parcial';
+      const periodHeading = document.getElementById('vdm-period-heading');
+      const periodNote = document.getElementById('vdm-period-note');
+      if (periodHeading) periodHeading.textContent = 'Fluxo por ponto de contagem · ' + periodLabel;
+      if (periodNote) periodNote.textContent = 'Os totais incluem o dia ' + refLabel + ' somente até a última coleta (' + captureLabel + '). Portanto, o último dia não é comparável a dias completos.';
       const kpis = document.getElementById('vdm-kpis');
       kpis.innerHTML = [
-        ['Entradas · 7 dias',fmt(m.entrada)],
-        ['Saídas · 7 dias',fmt(m.saida)],
-        ['Total · 7 dias',fmt(m.total)],
+        ['Entradas · período*',fmt(m.entrada)],
+        ['Saídas · período*',fmt(m.saida)],
+        ['Total · período*',fmt(m.total)],
         ['Janela atual · passagens',fmt((a.regiao||{}).total)]
       ].map(([label,value]) => '<div class="vdm-kpi"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
       const mapEl = document.getElementById('vdm-direction-map');
@@ -513,7 +523,7 @@ a{color:#a9c9ff;text-decoration:underline;text-underline-offset:3px}
         const h2 = Math.max(2,Math.round((Number(outs[i]||0)/max)*78));
         return '<div class="vdm-day"><div class="vdm-bars"><span class="vdm-bar" style="height:'+h1+'px" title="Entrada: '+fmt(ins[i])+'"></span><span class="vdm-bar out" style="height:'+h2+'px" title="Saída: '+fmt(outs[i])+'"></span></div><span>'+safe(day.slice(5).split('-').reverse().join('/'))+'</span></div>';
       }).join('');
-      document.getElementById('vdm-state').textContent = 'Período: '+safe(m.filtro?.descricao || 'últimos 7 dias')+'. Janela atual do painel: '+safe(a.janela || 'não informada')+'. Verde = entradas; azul = saídas. Contagens são passagens nos sensores, não veículos únicos.';
+      document.getElementById('vdm-state').textContent = 'Período: '+safe(m.filtro?.descricao || 'últimos 7 dias')+' (inclui o dia de referência parcial). Janela atual do painel: '+safe(a.janela || 'não informada')+'. *Totais até a última coleta. Verde = entradas; azul = saídas. Contagens são passagens nos sensores, não veículos únicos.';
     } catch (error) {
       updated.textContent = 'Dados automáticos indisponíveis nesta consulta';
       document.getElementById('vdm-state').textContent = 'Não foi possível carregar o último snapshot publicado ('+error.message+'). Consulte o painel oficial; não serão exibidos valores presumidos.';
