@@ -1,7 +1,7 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-24T21:14:44.599Z",
-  "captured_at_utc": "2026-12-24T21:14:44.500Z",
+  "generated_at_utc": "2026-12-25T02:23:19.634Z",
+  "captured_at_utc": "2026-12-25T02:23:19.531Z",
   "reference_date": "2026-12-24",
   "period": "18/12/2026 a 24/12/2026 · todos os locais",
   "coverage": {
@@ -11,14 +11,14 @@
     "hourly_profile": "perfil agregado por hora do dia no período consultado; não representa contagem de uma hora específica"
   },
   "window_comparison": {
-    "current_window_label": "das 17:15 às 18:14",
-    "current_window_minutes": 59.8,
-    "current_window_entry": 2344,
-    "current_window_exit": 2068,
-    "current_window_total": 4412,
-    "metrics_last_hour_entry": 2344,
-    "metrics_last_hour_exit": 2068,
-    "metrics_last_hour_total": 4412,
+    "current_window_label": "das 22:30 às 23:23",
+    "current_window_minutes": 53.3,
+    "current_window_entry": 662,
+    "current_window_exit": 568,
+    "current_window_total": 1230,
+    "metrics_last_hour_entry": 662,
+    "metrics_last_hour_exit": 568,
+    "metrics_last_hour_total": 1230,
     "comparable": false,
     "note": "Os campos vêm de respostas distintas do VDM e não devem ser tratados como a mesma janela até que a semântica e os horários de referência sejam confirmados.",
     "entry_difference": 0,
@@ -26,9 +26,9 @@
     "total_difference": 0
   },
   "totals": {
-    "entry": 284274,
-    "exit": 239116,
-    "total": 523390,
+    "entry": 291847,
+    "exit": 245706,
+    "total": 537553,
     "entry_share_pct": 54.3
   },
   "peak_completed_day": {
@@ -57,27 +57,27 @@
       "total": 4972
     },
     {
+      "hour": 18,
+      "entry": 2546,
+      "exit": 2406,
+      "total": 4952
+    },
+    {
       "hour": 10,
       "entry": 2791,
       "exit": 2011,
       "total": 4802
-    },
-    {
-      "hour": 11,
-      "entry": 2794,
-      "exit": 1934,
-      "total": 4728
     }
   ],
   "points": [
     {
       "local": "Tramandaí · ERS-030 km 90",
       "via": "ERS-030 km 90",
-      "entry": 83325,
-      "exit": 82066,
-      "total": 165391,
+      "entry": 85794,
+      "exit": 84568,
+      "total": 170362,
       "entry_share_pct": 50.4,
-      "directional_difference": 1259,
+      "directional_difference": 1226,
       "avg_speed_kmh": 70.5,
       "entry_status": "Lento",
       "exit_status": "Normal"
@@ -85,11 +85,11 @@
     {
       "local": "Osório · ERS-389 km 01",
       "via": "ERS-389 km 01",
-      "entry": 74665,
-      "exit": 60748,
-      "total": 135413,
+      "entry": 76673,
+      "exit": 62427,
+      "total": 139100,
       "entry_share_pct": 55.1,
-      "directional_difference": 13917,
+      "directional_difference": 14246,
       "avg_speed_kmh": 73,
       "entry_status": "Normal",
       "exit_status": "Lento"
@@ -97,11 +97,11 @@
     {
       "local": "Terra de Areia · ERS-486 km 37",
       "via": "ERS-486 km 37",
-      "entry": 51621,
-      "exit": 36018,
-      "total": 87639,
+      "entry": 52657,
+      "exit": 36700,
+      "total": 89357,
       "entry_share_pct": 58.9,
-      "directional_difference": 15603,
+      "directional_difference": 15957,
       "avg_speed_kmh": 69,
       "entry_status": "Lento",
       "exit_status": "Lento"
@@ -109,11 +109,11 @@
     {
       "local": "Maquiné · ERS-407 km 0",
       "via": "ERS-407 km 0",
-      "entry": 36646,
-      "exit": 31631,
-      "total": 68277,
+      "entry": 37661,
+      "exit": 32526,
+      "total": 70187,
       "entry_share_pct": 53.7,
-      "directional_difference": 5015,
+      "directional_difference": 5135,
       "avg_speed_kmh": 68,
       "entry_status": "Congestionado",
       "exit_status": "Lento"
@@ -121,13 +121,13 @@
     {
       "local": "Capivari do Sul · ERS-040 km 64",
       "via": "ERS-040 km 64",
-      "entry": 38017,
-      "exit": 28653,
-      "total": 66670,
+      "entry": 39062,
+      "exit": 29485,
+      "total": 68547,
       "entry_share_pct": 57,
-      "directional_difference": 9364,
+      "directional_difference": 9577,
       "avg_speed_kmh": 70.5,
-      "entry_status": "Normal",
+      "entry_status": "Lento",
       "exit_status": "Normal"
     }
   ],
