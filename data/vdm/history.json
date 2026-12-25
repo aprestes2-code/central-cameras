@@ -1,6 +1,6 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-25T10:16:47.175Z",
+  "generated_at_utc": "2026-12-25T17:37:13.244Z",
   "retention": {
     "daily_days": 366,
     "hourly_snapshots": 720
@@ -19,7 +19,7 @@
       "entry": 43653,
       "exit": 30860,
       "total": 74513,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
@@ -27,7 +27,7 @@
       "entry": 33004,
       "exit": 40759,
       "total": 73763,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
@@ -35,7 +35,7 @@
       "entry": 35689,
       "exit": 37509,
       "total": 73198,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
@@ -43,7 +43,7 @@
       "entry": 38302,
       "exit": 34560,
       "total": 72862,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
@@ -51,7 +51,7 @@
       "entry": 51869,
       "exit": 36789,
       "total": 88658,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
@@ -59,15 +59,15 @@
       "entry": 45790,
       "exit": 33499,
       "total": 79289,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     },
     {
       "date": "2026-12-25",
-      "entry": 4512,
-      "exit": 3780,
-      "total": 8292,
-      "updated_at": "2026-12-25T10:16:47.082Z",
+      "entry": 27261,
+      "exit": 13266,
+      "total": 40527,
+      "updated_at": "2026-12-25T17:37:13.134Z",
       "reference_date": "2026-12-25"
     }
   ],
@@ -574,6 +574,78 @@
         "entry": 707,
         "exit": 479,
         "total": 1186
+      }
+    },
+    {
+      "captured_at_utc": "2026-12-25T17:37:13.134Z",
+      "reference_date": "2026-12-25",
+      "totals_7d": {
+        "entry": 275568,
+        "exit": 227242,
+        "total": 502810
+      },
+      "points": [
+        {
+          "local": "Tramandaí · ERS-030 km 90",
+          "via": "ERS-030 km 90",
+          "entry": 80841,
+          "exit": 78106,
+          "total": 158947,
+          "entry_speed_kmh": 70,
+          "exit_speed_kmh": 70,
+          "entry_status": "Lento",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Osório · ERS-389 km 01",
+          "via": "ERS-389 km 01",
+          "entry": 72029,
+          "exit": 57375,
+          "total": 129404,
+          "entry_speed_kmh": 73,
+          "exit_speed_kmh": 73,
+          "entry_status": "Lento",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Capivari do Sul · ERS-040 km 64",
+          "via": "ERS-040 km 64",
+          "entry": 36626,
+          "exit": 28008,
+          "total": 64634,
+          "entry_speed_kmh": 70,
+          "exit_speed_kmh": 71,
+          "entry_status": "Lento",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Terra de Areia · ERS-486 km 37",
+          "via": "ERS-486 km 37",
+          "entry": 51146,
+          "exit": 34242,
+          "total": 85388,
+          "entry_speed_kmh": 68,
+          "exit_speed_kmh": 70,
+          "entry_status": "Lento",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Maquiné · ERS-407 km 0",
+          "via": "ERS-407 km 0",
+          "entry": 34926,
+          "exit": 29511,
+          "total": 64437,
+          "entry_speed_kmh": 67,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        }
+      ],
+      "current_window": {
+        "start": "das 13:45 às 14:37",
+        "entry": 2029,
+        "exit": 1029,
+        "total": 3058
       }
     }
   ]
