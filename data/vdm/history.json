@@ -1,6 +1,6 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-27T00:33:32.933Z",
+  "generated_at_utc": "2026-12-27T07:00:11.418Z",
   "retention": {
     "daily_days": 366,
     "hourly_snapshots": 720
@@ -35,48 +35,56 @@
       "entry": 35689,
       "exit": 37509,
       "total": 73198,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     },
     {
       "date": "2026-12-22",
       "entry": 38302,
       "exit": 34560,
       "total": 72862,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     },
     {
       "date": "2026-12-23",
       "entry": 51869,
       "exit": 36789,
       "total": 88658,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     },
     {
       "date": "2026-12-24",
       "entry": 45790,
       "exit": 33499,
       "total": 79289,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     },
     {
       "date": "2026-12-25",
       "entry": 53461,
       "exit": 27735,
       "total": 81196,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     },
     {
       "date": "2026-12-26",
-      "entry": 49568,
-      "exit": 33162,
-      "total": 82730,
-      "updated_at": "2026-12-27T00:33:32.835Z",
-      "reference_date": "2026-12-26"
+      "entry": 52405,
+      "exit": 35824,
+      "total": 88229,
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
+    },
+    {
+      "date": "2026-12-27",
+      "entry": 1889,
+      "exit": 2017,
+      "total": 3906,
+      "updated_at": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27"
     }
   ],
   "snapshots": [
@@ -1086,6 +1094,78 @@
         "entry": 1393,
         "exit": 1226,
         "total": 2619
+      }
+    },
+    {
+      "captured_at_utc": "2026-12-27T07:00:11.327Z",
+      "reference_date": "2026-12-27",
+      "totals_7d": {
+        "entry": 279405,
+        "exit": 207933,
+        "total": 487338
+      },
+      "points": [
+        {
+          "local": "Tramandaí · ERS-030 km 90",
+          "via": "ERS-030 km 90",
+          "entry": 80839,
+          "exit": 70404,
+          "total": 151243,
+          "entry_speed_kmh": 69,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Osório · ERS-389 km 01",
+          "via": "ERS-389 km 01",
+          "entry": 75509,
+          "exit": 51142,
+          "total": 126651,
+          "entry_speed_kmh": 72,
+          "exit_speed_kmh": 71,
+          "entry_status": "Lento",
+          "exit_status": "Congestionado"
+        },
+        {
+          "local": "Capivari do Sul · ERS-040 km 64",
+          "via": "ERS-040 km 64",
+          "entry": 35394,
+          "exit": 27230,
+          "total": 62624,
+          "entry_speed_kmh": 67,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Terra de Areia · ERS-486 km 37",
+          "via": "ERS-486 km 37",
+          "entry": 51234,
+          "exit": 31398,
+          "total": 82632,
+          "entry_speed_kmh": 67,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Maquiné · ERS-407 km 0",
+          "via": "ERS-407 km 0",
+          "entry": 36429,
+          "exit": 27759,
+          "total": 64188,
+          "entry_speed_kmh": 63,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        }
+      ],
+      "current_window": {
+        "start": "das 03:15 às 04:00",
+        "entry": 196,
+        "exit": 214,
+        "total": 410
       }
     }
   ]

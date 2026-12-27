@@ -1,9 +1,4 @@
 data;hora;cidade;rodovia;entradas;saidas;total;transito_entrada;transito_saida
-20/12/2026;;Tramandaí;ERS-030 km 90;9830;14385;24215;Normal;Normal
-20/12/2026;;Osório;ERS-389 km 01;7974;10427;18401;Normal;Normal
-20/12/2026;;Capivari do Sul;ERS-040 km 64;4257;5410;9667;Normal;Normal
-20/12/2026;;Terra de Areia;ERS-486 km 37;6692;5498;12190;Normal;Normal
-20/12/2026;;Maquiné;ERS-407 km 0;4251;5039;9290;Congestionado;Normal
 21/12/2026;;Tramandaí;ERS-030 km 90;11034;13013;24047;Normal;Normal
 21/12/2026;;Osório;ERS-389 km 01;9043;9834;18877;Normal;Normal
 21/12/2026;;Capivari do Sul;ERS-040 km 64;4463;4378;8841;Normal;Normal
@@ -29,8 +24,13 @@ data;hora;cidade;rodovia;entradas;saidas;total;transito_entrada;transito_saida
 25/12/2026;;Capivari do Sul;ERS-040 km 64;5791;4737;10528;Lento;Normal
 25/12/2026;;Terra de Areia;ERS-486 km 37;9146;3634;12780;Normal;Normal
 25/12/2026;;Maquiné;ERS-407 km 0;7218;3466;10684;Congestionado;Normal
-26/12/2026;;Tramandaí;ERS-030 km 90;13220;11033;24253;Lento;Normal
-26/12/2026;;Osório;ERS-389 km 01;13896;7363;21259;Lento;Congestionado
-26/12/2026;;Capivari do Sul;ERS-040 km 64;5599;4687;10286;Congestionado;Lento
-26/12/2026;;Terra de Areia;ERS-486 km 37;10589;5196;15785;Congestionado;Lento
-26/12/2026;;Maquiné;ERS-407 km 0;6264;4883;11147;Congestionado;Lento
+26/12/2026;;Tramandaí;ERS-030 km 90;13948;11990;25938;Lento;Normal
+26/12/2026;;Osório;ERS-389 km 01;14774;8026;22800;Lento;Congestionado
+26/12/2026;;Capivari do Sul;ERS-040 km 64;6030;5038;11068;Congestionado;Lento
+26/12/2026;;Terra de Areia;ERS-486 km 37;10872;5499;16371;Congestionado;Lento
+26/12/2026;;Maquiné;ERS-407 km 0;6781;5271;12052;Congestionado;Lento
+27/12/2026;;Tramandaí;ERS-030 km 90;531;724;1255;Normal;Normal
+27/12/2026;;Osório;ERS-389 km 01;484;642;1126;Normal;Normal
+27/12/2026;;Capivari do Sul;ERS-040 km 64;314;204;518;Normal;Normal
+27/12/2026;;Terra de Areia;ERS-486 km 37;172;174;346;Normal;Normal
+27/12/2026;;Maquiné;ERS-407 km 0;388;273;661;Normal;Normal
