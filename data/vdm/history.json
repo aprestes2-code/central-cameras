@@ -1,6 +1,6 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-29T16:27:56.223Z",
+  "generated_at_utc": "2026-12-29T22:40:16.702Z",
   "retention": {
     "daily_days": 366,
     "hourly_snapshots": 720
@@ -51,7 +51,7 @@
       "entry": 51869,
       "exit": 36789,
       "total": 88658,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
@@ -59,7 +59,7 @@
       "entry": 45790,
       "exit": 33499,
       "total": 79289,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
@@ -67,7 +67,7 @@
       "entry": 53461,
       "exit": 27735,
       "total": 81196,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
@@ -75,7 +75,7 @@
       "entry": 52405,
       "exit": 35824,
       "total": 88229,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
@@ -83,7 +83,7 @@
       "entry": 45491,
       "exit": 52803,
       "total": 98294,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
@@ -91,15 +91,15 @@
       "entry": 44481,
       "exit": 44731,
       "total": 89212,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     },
     {
       "date": "2026-12-29",
-      "entry": 24023,
-      "exit": 18255,
-      "total": 42278,
-      "updated_at": "2026-12-29T16:27:56.144Z",
+      "entry": 47895,
+      "exit": 33363,
+      "total": 81258,
+      "updated_at": "2026-12-29T22:40:16.605Z",
       "reference_date": "2026-12-29"
     }
   ],
@@ -1686,6 +1686,78 @@
         "entry": 3130,
         "exit": 1927,
         "total": 5057
+      }
+    },
+    {
+      "captured_at_utc": "2026-12-29T22:40:16.605Z",
+      "reference_date": "2026-12-29",
+      "totals_7d": {
+        "entry": 341392,
+        "exit": 264744,
+        "total": 606136
+      },
+      "points": [
+        {
+          "local": "Tramandaí · ERS-030 km 90",
+          "via": "ERS-030 km 90",
+          "entry": 95634,
+          "exit": 87436,
+          "total": 183070,
+          "entry_speed_kmh": 69,
+          "exit_speed_kmh": 70,
+          "entry_status": "Congestionado",
+          "exit_status": "Normal"
+        },
+        {
+          "local": "Osório · ERS-389 km 01",
+          "via": "ERS-389 km 01",
+          "entry": 92292,
+          "exit": 64957,
+          "total": 157249,
+          "entry_speed_kmh": 72,
+          "exit_speed_kmh": 70,
+          "entry_status": "Lento",
+          "exit_status": "Congestionado"
+        },
+        {
+          "local": "Capivari do Sul · ERS-040 km 64",
+          "via": "ERS-040 km 64",
+          "entry": 43921,
+          "exit": 34429,
+          "total": 78350,
+          "entry_speed_kmh": 65,
+          "exit_speed_kmh": 68,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Terra de Areia · ERS-486 km 37",
+          "via": "ERS-486 km 37",
+          "entry": 64127,
+          "exit": 43088,
+          "total": 107215,
+          "entry_speed_kmh": 67,
+          "exit_speed_kmh": 68,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Maquiné · ERS-407 km 0",
+          "via": "ERS-407 km 0",
+          "entry": 45418,
+          "exit": 34834,
+          "total": 80252,
+          "entry_speed_kmh": 59,
+          "exit_speed_kmh": 69,
+          "entry_status": "Parado",
+          "exit_status": "Congestionado"
+        }
+      ],
+      "current_window": {
+        "start": "das 18:45 às 19:40",
+        "entry": 3199,
+        "exit": 1784,
+        "total": 4983
       }
     }
   ]
