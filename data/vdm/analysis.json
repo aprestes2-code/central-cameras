@@ -1,24 +1,24 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-29T00:57:39.551Z",
-  "captured_at_utc": "2026-12-29T00:57:39.412Z",
-  "reference_date": "2026-12-28",
-  "period": "22/12/2026 a 28/12/2026 · todos os locais",
+  "generated_at_utc": "2026-12-29T16:27:56.248Z",
+  "captured_at_utc": "2026-12-29T16:27:56.144Z",
+  "reference_date": "2026-12-29",
+  "period": "23/12/2026 a 29/12/2026 · todos os locais",
   "coverage": {
-    "days_available": 11,
-    "complete_days_used_for_peak": 10,
+    "days_available": 12,
+    "complete_days_used_for_peak": 11,
     "current_day_excluded_from_peak": true,
     "hourly_profile": "perfil agregado por hora do dia no período consultado; não representa contagem de uma hora específica"
   },
   "window_comparison": {
-    "current_window_label": "das 21:00 às 21:57",
-    "current_window_minutes": 57.7,
-    "current_window_entry": 1392,
-    "current_window_exit": 1056,
-    "current_window_total": 2448,
-    "metrics_last_hour_entry": 1392,
-    "metrics_last_hour_exit": 1056,
-    "metrics_last_hour_total": 2448,
+    "current_window_label": "das 12:30 às 13:27",
+    "current_window_minutes": 57.8,
+    "current_window_entry": 3130,
+    "current_window_exit": 1927,
+    "current_window_total": 5057,
+    "metrics_last_hour_entry": 3130,
+    "metrics_last_hour_exit": 1927,
+    "metrics_last_hour_total": 5057,
     "comparable": false,
     "note": "Os campos vêm de respostas distintas do VDM e não devem ser tratados como a mesma janela até que a semântica e os horários de referência sejam confirmados.",
     "entry_difference": 0,
@@ -26,10 +26,10 @@
     "total_difference": 0
   },
   "totals": {
-    "entry": 329683,
-    "exit": 264096,
-    "total": 593779,
-    "entry_share_pct": 55.5
+    "entry": 317520,
+    "exit": 249636,
+    "total": 567156,
+    "entry_share_pct": 56
   },
   "peak_completed_day": {
     "date": "2026-12-27",
@@ -39,45 +39,45 @@
   },
   "peak_hours": [
     {
+      "hour": 10,
+      "entry": 3299,
+      "exit": 2369,
+      "total": 5668
+    },
+    {
+      "hour": 11,
+      "entry": 3391,
+      "exit": 2129,
+      "total": 5520
+    },
+    {
       "hour": 16,
-      "entry": 3300,
-      "exit": 2784,
-      "total": 6084
+      "entry": 2917,
+      "exit": 2447,
+      "total": 5364
+    },
+    {
+      "hour": 9,
+      "entry": 3012,
+      "exit": 2224,
+      "total": 5236
     },
     {
       "hour": 15,
-      "entry": 3192,
-      "exit": 2646,
-      "total": 5838
-    },
-    {
-      "hour": 17,
-      "entry": 3053,
-      "exit": 2626,
-      "total": 5679
-    },
-    {
-      "hour": 18,
-      "entry": 2967,
-      "exit": 2531,
-      "total": 5498
-    },
-    {
-      "hour": 10,
-      "entry": 3121,
-      "exit": 2305,
-      "total": 5426
+      "entry": 2860,
+      "exit": 2331,
+      "total": 5191
     }
   ],
   "points": [
     {
       "local": "Tramandaí · ERS-030 km 90",
       "via": "ERS-030 km 90",
-      "entry": 93613,
-      "exit": 88273,
-      "total": 181886,
-      "entry_share_pct": 51.5,
-      "directional_difference": 5340,
+      "entry": 88640,
+      "exit": 82643,
+      "total": 171283,
+      "entry_share_pct": 51.8,
+      "directional_difference": 5997,
       "avg_speed_kmh": 69.5,
       "entry_status": "Congestionado",
       "exit_status": "Normal"
@@ -85,48 +85,48 @@
     {
       "local": "Osório · ERS-389 km 01",
       "via": "ERS-389 km 01",
-      "entry": 88689,
-      "exit": 64999,
-      "total": 153688,
-      "entry_share_pct": 57.7,
-      "directional_difference": 23690,
-      "avg_speed_kmh": 71.5,
+      "entry": 85210,
+      "exit": 61598,
+      "total": 146808,
+      "entry_share_pct": 58,
+      "directional_difference": 23612,
+      "avg_speed_kmh": 71,
       "entry_status": "Lento",
       "exit_status": "Congestionado"
     },
     {
       "local": "Terra de Areia · ERS-486 km 37",
       "via": "ERS-486 km 37",
-      "entry": 61531,
-      "exit": 41851,
-      "total": 103382,
-      "entry_share_pct": 59.5,
-      "directional_difference": 19680,
-      "avg_speed_kmh": 68,
+      "entry": 60294,
+      "exit": 40171,
+      "total": 100465,
+      "entry_share_pct": 60,
+      "directional_difference": 20123,
+      "avg_speed_kmh": 67.5,
       "entry_status": "Congestionado",
       "exit_status": "Lento"
     },
     {
       "local": "Maquiné · ERS-407 km 0",
       "via": "ERS-407 km 0",
-      "entry": 44610,
-      "exit": 34554,
-      "total": 79164,
-      "entry_share_pct": 56.4,
-      "directional_difference": 10056,
-      "avg_speed_kmh": 65,
+      "entry": 42824,
+      "exit": 32651,
+      "total": 75475,
+      "entry_share_pct": 56.7,
+      "directional_difference": 10173,
+      "avg_speed_kmh": 64.5,
       "entry_status": "Parado",
       "exit_status": "Congestionado"
     },
     {
       "local": "Capivari do Sul · ERS-040 km 64",
       "via": "ERS-040 km 64",
-      "entry": 41240,
-      "exit": 34419,
-      "total": 75659,
-      "entry_share_pct": 54.5,
-      "directional_difference": 6821,
-      "avg_speed_kmh": 67,
+      "entry": 40552,
+      "exit": 32573,
+      "total": 73125,
+      "entry_share_pct": 55.5,
+      "directional_difference": 7979,
+      "avg_speed_kmh": 66.5,
       "entry_status": "Congestionado",
       "exit_status": "Lento"
     }
