@@ -36,6 +36,42 @@ for (let i = 0; i < series.rotulos.length; i++) {
 }
 
 const days = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-366);
+
+// Preserve the official rolling window independently of seven-day totals.
+// The provider gives a label and read time, not a verified timezone or
+// fixed calendar-hour bucket. Do not infer missing counts or unique vehicles.
+const numeric = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+const agora = latest.agora || {};
+const sourceLabel = typeof agora.janela === 'string' ? agora.janela : null;
+const sourceClock = typeof agora.agora === 'string' ? agora.agora : null;
+const sourceWindowPoints = Array.isArray(agora.locais) ? agora.locais.map(point => ({
+  local: point.local ?? null,
+  via: point.via ?? null,
+  entry: numeric(point.entrada),
+  exit: numeric(point.saida),
+  entry_speed_kmh: numeric(point.transito?.entrada?.velocidade),
+  exit_speed_kmh: numeric(point.transito?.saida?.velocidade),
+  entry_route_label: point.transito?.entrada?.trecho ?? null,
+  exit_route_label: point.transito?.saida?.trecho ?? null,
+  entry_route_url: point.transito?.entrada?.mapa ?? null,
+  exit_route_url: point.transito?.saida?.mapa ?? null
+})) : [];
+const sourceWindow = {
+  source: '/api/agora',
+  reference_date: latest.reference_date ?? null,
+  label: sourceLabel,
+  source_clock: sourceClock,
+  waze_read_clock: agora.waze_lido ?? null,
+  minutes: numeric(agora.regiao?.minutos),
+  raw_sha256: latest.sha256?.now ?? null,
+  // A stable key for de-duplicating repeat reads of the same labeled window.
+  key: latest.reference_date && sourceLabel && sourceClock
+    ? JSON.stringify([latest.reference_date, sourceLabel, sourceClock]) : null,
+  timezone_verified: false,
+  comparable_to_metricas_ultima_hora: false,
+  points: sourceWindowPoints
+};
+
 const snapshot = {
   captured_at_utc: latest.captured_at_utc,
   reference_date: latest.reference_date,
@@ -55,6 +91,7 @@ const snapshot = {
     entry_status: point.transito?.entrada?.situacao ?? null,
     exit_status: point.transito?.saida?.situacao ?? null
   })),
+  source_window: sourceWindow,
   current_window: {
     start: latest.agora?.janela ?? null,
     entry: latest.agora?.regiao?.entrada ?? null,
