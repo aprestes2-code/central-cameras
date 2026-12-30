@@ -1,0 +1,495 @@
+{
+  "source": "VDM/CRBM official public metricas",
+  "status": "two historical one-hour filters confirmed; not 24 prospective hourly collections; speed aggregation semantics/time zone not officially verified; subsequent Python request HTTP 403, stopped.",
+  "samples": [
+    {
+      "collected_at_utc": "2026-12-30T16:42:06.922825+00:00",
+      "url": "https://vdm.cprvbm.rs.gov.br/api/metricas?de=2026-12-29&ate=2026-12-29&h0=08:00&h1=09:00",
+      "http_status": 200,
+      "raw_sha256": "a3ba850ad6e93d85f2ddd2c669f33ebcb07b12953489a474a5b42b40c1766372",
+      "data": {
+        "filtro": {
+          "de": "2026-12-29",
+          "ate": "2026-12-29",
+          "h0": "08:00",
+          "h1": "09:00",
+          "pontos": [],
+          "grao": "15",
+          "descricao": "29/12/2026 · das 08:00 às 09:00 · todos os locais"
+        },
+        "entrada": 2578,
+        "saida": 2222,
+        "total": 4800,
+        "media_hora": 4800,
+        "horas": 1,
+        "pico15": {
+          "quando": "2026-12-29 08:00",
+          "total": 1336
+        },
+        "pico_hora": {
+          "quando": "2026-12-29 08:00",
+          "total": 4800
+        },
+        "ultima_hora": null,
+        "serie": {
+          "rotulos": [
+            "2026-12-29 08:00",
+            "2026-12-29 08:15",
+            "2026-12-29 08:30",
+            "2026-12-29 08:45"
+          ],
+          "entrada": [
+            698,
+            632,
+            603,
+            645
+          ],
+          "saida": [
+            638,
+            521,
+            561,
+            502
+          ]
+        },
+        "perfil_hora": {
+          "entrada": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2578,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saida": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2222,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "locais": [
+          {
+            "local": "Tramandaí · ERS-030 km 90",
+            "cidade": "Tramandaí",
+            "via": "ERS-030 km 90",
+            "ids": [
+              "01a",
+              "01b"
+            ],
+            "entrada": 420,
+            "saida": 745,
+            "total": 1165,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 71
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 72
+              }
+            }
+          },
+          {
+            "local": "Osório · ERS-389 km 01",
+            "cidade": "Osório",
+            "via": "ERS-389 km 01",
+            "ids": [
+              "02"
+            ],
+            "entrada": 707,
+            "saida": 602,
+            "total": 1309,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 74
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 73
+              }
+            }
+          },
+          {
+            "local": "Capivari do Sul · ERS-040 km 64",
+            "cidade": "Capivari do Sul",
+            "via": "ERS-040 km 64",
+            "ids": [
+              "03"
+            ],
+            "entrada": 415,
+            "saida": 220,
+            "total": 635,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 69
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 73
+              }
+            }
+          },
+          {
+            "local": "Terra de Areia · ERS-486 km 37",
+            "cidade": "Terra de Areia",
+            "via": "ERS-486 km 37",
+            "ids": [
+              "04"
+            ],
+            "entrada": 654,
+            "saida": 334,
+            "total": 988,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 65
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 68
+              }
+            }
+          },
+          {
+            "local": "Maquiné · ERS-407 km 0",
+            "cidade": "Maquiné",
+            "via": "ERS-407 km 0",
+            "ids": [
+              "05"
+            ],
+            "entrada": 382,
+            "saida": 321,
+            "total": 703,
+            "transito": {
+              "entrada": {
+                "situacao": "Congestionado",
+                "nivel": 2,
+                "lentidao": [
+                  {
+                    "dia": "2026-12-29",
+                    "de": "08:00",
+                    "ate": "08:59",
+                    "minutos": 60
+                  }
+                ],
+                "vel_media": 60
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 72
+              }
+            }
+          }
+        ],
+        "dias_com_dado": 1
+      }
+    },
+    {
+      "collected_at_utc": "2026-12-30T16:42:09.255144+00:00",
+      "url": "https://vdm.cprvbm.rs.gov.br/api/metricas?de=2026-12-29&ate=2026-12-29&h0=09:00&h1=10:00",
+      "http_status": 200,
+      "raw_sha256": "174ad10283dba119c7f552659524fc27e2423cedcf2daf8b5c90ecef8f805809",
+      "data": {
+        "filtro": {
+          "de": "2026-12-29",
+          "ate": "2026-12-29",
+          "h0": "09:00",
+          "h1": "10:00",
+          "pontos": [],
+          "grao": "15",
+          "descricao": "29/12/2026 · das 09:00 às 10:00 · todos os locais"
+        },
+        "entrada": 3231,
+        "saida": 2480,
+        "total": 5711,
+        "media_hora": 5711,
+        "horas": 1,
+        "pico15": {
+          "quando": "2026-12-29 09:45",
+          "total": 1498
+        },
+        "pico_hora": {
+          "quando": "2026-12-29 09:00",
+          "total": 5711
+        },
+        "ultima_hora": null,
+        "serie": {
+          "rotulos": [
+            "2026-12-29 09:00",
+            "2026-12-29 09:15",
+            "2026-12-29 09:30",
+            "2026-12-29 09:45"
+          ],
+          "entrada": [
+            686,
+            796,
+            848,
+            901
+          ],
+          "saida": [
+            602,
+            673,
+            608,
+            597
+          ]
+        },
+        "perfil_hora": {
+          "entrada": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3231,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "saida": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2480,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "locais": [
+          {
+            "local": "Tramandaí · ERS-030 km 90",
+            "cidade": "Tramandaí",
+            "via": "ERS-030 km 90",
+            "ids": [
+              "01a",
+              "01b"
+            ],
+            "entrada": 839,
+            "saida": 768,
+            "total": 1607,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 70
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 72
+              }
+            }
+          },
+          {
+            "local": "Osório · ERS-389 km 01",
+            "cidade": "Osório",
+            "via": "ERS-389 km 01",
+            "ids": [
+              "02"
+            ],
+            "entrada": 761,
+            "saida": 611,
+            "total": 1372,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 73
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 70
+              }
+            }
+          },
+          {
+            "local": "Capivari do Sul · ERS-040 km 64",
+            "cidade": "Capivari do Sul",
+            "via": "ERS-040 km 64",
+            "ids": [
+              "03"
+            ],
+            "entrada": 499,
+            "saida": 330,
+            "total": 829,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 66
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 71
+              }
+            }
+          },
+          {
+            "local": "Terra de Areia · ERS-486 km 37",
+            "cidade": "Terra de Areia",
+            "via": "ERS-486 km 37",
+            "ids": [
+              "04"
+            ],
+            "entrada": 757,
+            "saida": 456,
+            "total": 1213,
+            "transito": {
+              "entrada": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 66
+              },
+              "saida": {
+                "situacao": "Normal",
+                "nivel": 0,
+                "lentidao": [],
+                "vel_media": 66
+              }
+            }
+          },
+          {
+            "local": "Maquiné · ERS-407 km 0",
+            "cidade": "Maquiné",
+            "via": "ERS-407 km 0",
+            "ids": [
+              "05"
+            ],
+            "entrada": 375,
+            "saida": 315,
+            "total": 690,
+            "transito": {
+              "entrada": {
+                "situacao": "Congestionado",
+                "nivel": 3,
+                "lentidao": [
+                  {
+                    "dia": "2026-12-29",
+                    "de": "09:00",
+                    "ate": "09:59",
+                    "minutos": 59
+                  }
+                ],
+                "vel_media": 51
+              },
+              "saida": {
+                "situacao": "Lento",
+                "nivel": 1,
+                "lentidao": [
+                  {
+                    "dia": "2026-12-29",
+                    "de": "09:58",
+                    "ate": "09:59",
+                    "minutos": 1
+                  }
+                ],
+                "vel_media": 69
+              }
+            }
+          }
+        ],
+        "dias_com_dado": 1
+      }
+    }
+  ]
+}
