@@ -1,7 +1,7 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-30T03:26:24.564Z",
-  "captured_at_utc": "2026-12-30T03:26:24.466Z",
+  "generated_at_utc": "2026-12-30T11:44:34.011Z",
+  "captured_at_utc": "2026-12-30T11:44:33.916Z",
   "reference_date": "2026-12-30",
   "period": "24/12/2026 a 30/12/2026 · todos os locais",
   "coverage": {
@@ -11,14 +11,14 @@
     "hourly_profile": "perfil agregado por hora do dia no período consultado; não representa contagem de uma hora específica"
   },
   "window_comparison": {
-    "current_window_label": "das 00:00 às 00:26",
-    "current_window_minutes": 26.4,
-    "current_window_entry": 461,
-    "current_window_exit": 324,
-    "current_window_total": 785,
-    "metrics_last_hour_entry": 461,
-    "metrics_last_hour_exit": 324,
-    "metrics_last_hour_total": 785,
+    "current_window_label": "das 07:45 às 08:44",
+    "current_window_minutes": 59.5,
+    "current_window_entry": 3836,
+    "current_window_exit": 1961,
+    "current_window_total": 5797,
+    "metrics_last_hour_entry": 3836,
+    "metrics_last_hour_exit": 1961,
+    "metrics_last_hour_total": 5797,
     "comparable": false,
     "note": "Os campos vêm de respostas distintas do VDM e não devem ser tratados como a mesma janela até que a semântica e os horários de referência sejam confirmados.",
     "entry_difference": 0,
@@ -26,10 +26,10 @@
     "total_difference": 0
   },
   "totals": {
-    "entry": 299109,
-    "exit": 233325,
-    "total": 532434,
-    "entry_share_pct": 56.2
+    "entry": 310186,
+    "exit": 240149,
+    "total": 550335,
+    "entry_share_pct": 56.4
   },
   "peak_completed_day": {
     "date": "2026-12-27",
@@ -73,11 +73,11 @@
     {
       "local": "Tramandaí · ERS-030 km 90",
       "via": "ERS-030 km 90",
-      "entry": 84268,
-      "exit": 77149,
-      "total": 161417,
-      "entry_share_pct": 52.2,
-      "directional_difference": 7119,
+      "entry": 87160,
+      "exit": 79361,
+      "total": 166521,
+      "entry_share_pct": 52.3,
+      "directional_difference": 7799,
       "avg_speed_kmh": 69.5,
       "entry_status": "Congestionado",
       "exit_status": "Normal"
@@ -85,11 +85,11 @@
     {
       "local": "Osório · ERS-389 km 01",
       "via": "ERS-389 km 01",
-      "entry": 80776,
-      "exit": 57401,
-      "total": 138177,
-      "entry_share_pct": 58.5,
-      "directional_difference": 23375,
+      "entry": 83387,
+      "exit": 59287,
+      "total": 142674,
+      "entry_share_pct": 58.4,
+      "directional_difference": 24100,
       "avg_speed_kmh": 70.5,
       "entry_status": "Lento",
       "exit_status": "Congestionado"
@@ -97,11 +97,11 @@
     {
       "local": "Terra de Areia · ERS-486 km 37",
       "via": "ERS-486 km 37",
-      "entry": 55815,
-      "exit": 37236,
-      "total": 93051,
-      "entry_share_pct": 60,
-      "directional_difference": 18579,
+      "entry": 57749,
+      "exit": 38111,
+      "total": 95860,
+      "entry_share_pct": 60.2,
+      "directional_difference": 19638,
       "avg_speed_kmh": 67.5,
       "entry_status": "Congestionado",
       "exit_status": "Lento"
@@ -109,11 +109,11 @@
     {
       "local": "Maquiné · ERS-407 km 0",
       "via": "ERS-407 km 0",
-      "entry": 40219,
-      "exit": 30862,
-      "total": 71081,
-      "entry_share_pct": 56.6,
-      "directional_difference": 9357,
+      "entry": 41671,
+      "exit": 31820,
+      "total": 73491,
+      "entry_share_pct": 56.7,
+      "directional_difference": 9851,
       "avg_speed_kmh": 63.5,
       "entry_status": "Parado",
       "exit_status": "Congestionado"
@@ -121,12 +121,12 @@
     {
       "local": "Capivari do Sul · ERS-040 km 64",
       "via": "ERS-040 km 64",
-      "entry": 38031,
-      "exit": 30677,
-      "total": 68708,
-      "entry_share_pct": 55.4,
-      "directional_difference": 7354,
-      "avg_speed_kmh": 66,
+      "entry": 40219,
+      "exit": 31570,
+      "total": 71789,
+      "entry_share_pct": 56,
+      "directional_difference": 8649,
+      "avg_speed_kmh": 66.5,
       "entry_status": "Congestionado",
       "exit_status": "Lento"
     }
