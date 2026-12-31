@@ -1,9 +1,4 @@
 data;hora;cidade;rodovia;entradas;saidas;total;transito_entrada;transito_saida
-24/12/2026;;Tramandaí;ERS-030 km 90;13740;11548;25288;Lento;Normal
-24/12/2026;;Osório;ERS-389 km 01;11247;8517;19764;Normal;Lento
-24/12/2026;;Capivari do Sul;ERS-040 km 64;6646;4163;10809;Lento;Normal
-24/12/2026;;Terra de Areia;ERS-486 km 37;8701;5232;13933;Lento;Lento
-24/12/2026;;Maquiné;ERS-407 km 0;5456;4039;9495;Lento;Lento
 25/12/2026;;Tramandaí;ERS-030 km 90;15791;9491;25282;Congestionado;Normal
 25/12/2026;;Osório;ERS-389 km 01;15515;6407;21922;Lento;Congestionado
 25/12/2026;;Capivari do Sul;ERS-040 km 64;5791;4737;10528;Lento;Normal
@@ -29,8 +24,13 @@ data;hora;cidade;rodovia;entradas;saidas;total;transito_entrada;transito_saida
 29/12/2026;;Capivari do Sul;ERS-040 km 64;8465;4713;13178;Normal;Normal
 29/12/2026;;Terra de Areia;ERS-486 km 37;9982;6763;16745;Lento;Normal
 29/12/2026;;Maquiné;ERS-407 km 0;6953;5545;12498;Parado;Lento
-30/12/2026;;Tramandaí;ERS-030 km 90;17947;11447;29394;Congestionado;Lento
-30/12/2026;;Osório;ERS-389 km 01;18544;8767;27311;Congestionado;Congestionado
-30/12/2026;;Capivari do Sul;ERS-040 km 64;10740;4918;15658;Congestionado;Congestionado
-30/12/2026;;Terra de Areia;ERS-486 km 37;10819;5833;16652;Congestionado;Normal
-30/12/2026;;Maquiné;ERS-407 km 0;8276;5185;13461;Parado;Congestionado
+30/12/2026;;Tramandaí;ERS-030 km 90;20112;12016;32128;Congestionado;Lento
+30/12/2026;;Osório;ERS-389 km 01;20885;9189;30074;Congestionado;Congestionado
+30/12/2026;;Capivari do Sul;ERS-040 km 64;11570;5508;17078;Congestionado;Congestionado
+30/12/2026;;Terra de Areia;ERS-486 km 37;11447;6018;17465;Congestionado;Normal
+30/12/2026;;Maquiné;ERS-407 km 0;9526;5422;14948;Parado;Congestionado
+31/12/2026;;Tramandaí;ERS-030 km 90;2328;614;2942;Normal;Normal
+31/12/2026;;Osório;ERS-389 km 01;1882;668;2550;Normal;Lento
+31/12/2026;;Capivari do Sul;ERS-040 km 64;958;654;1612;Congestionado;Normal
+31/12/2026;;Terra de Areia;ERS-486 km 37;496;209;705;Normal;Normal
+31/12/2026;;Maquiné;ERS-407 km 0;1205;309;1514;Lento;Normal
