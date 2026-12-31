@@ -1,6 +1,6 @@
 {
   "source": "https://vdm.cprvbm.rs.gov.br/",
-  "generated_at_utc": "2026-12-31T07:51:27.779Z",
+  "generated_at_utc": "2026-12-31T16:16:30.187Z",
   "retention": {
     "daily_days": 366,
     "hourly_snapshots": 720
@@ -67,7 +67,7 @@
       "entry": 53461,
       "exit": 27735,
       "total": 81196,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
@@ -75,7 +75,7 @@
       "entry": 52405,
       "exit": 35824,
       "total": 88229,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
@@ -83,7 +83,7 @@
       "entry": 45491,
       "exit": 52803,
       "total": 98294,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
@@ -91,7 +91,7 @@
       "entry": 44481,
       "exit": 44731,
       "total": 89212,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
@@ -99,7 +99,7 @@
       "entry": 57020,
       "exit": 38409,
       "total": 95429,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
@@ -107,15 +107,15 @@
       "entry": 73540,
       "exit": 38153,
       "total": 111693,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     },
     {
       "date": "2026-12-31",
-      "entry": 6869,
-      "exit": 2454,
-      "total": 9323,
-      "updated_at": "2026-12-31T07:51:27.692Z",
+      "entry": 34836,
+      "exit": 15098,
+      "total": 49934,
+      "updated_at": "2026-12-31T16:16:30.084Z",
       "reference_date": "2026-12-31"
     }
   ],
@@ -4377,6 +4377,152 @@
         "entry": 601,
         "exit": 340,
         "total": 941
+      }
+    },
+    {
+      "captured_at_utc": "2026-12-31T16:16:30.084Z",
+      "reference_date": "2026-12-31",
+      "totals_7d": {
+        "entry": 361234,
+        "exit": 252753,
+        "total": 613987
+      },
+      "points": [
+        {
+          "local": "Tramandaí · ERS-030 km 90",
+          "via": "ERS-030 km 90",
+          "entry": 100626,
+          "exit": 82123,
+          "total": 182749,
+          "entry_speed_kmh": 66,
+          "exit_speed_kmh": 69,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Osório · ERS-389 km 01",
+          "via": "ERS-389 km 01",
+          "entry": 99845,
+          "exit": 61701,
+          "total": 161546,
+          "entry_speed_kmh": 70,
+          "exit_speed_kmh": 68,
+          "entry_status": "Congestionado",
+          "exit_status": "Congestionado"
+        },
+        {
+          "local": "Capivari do Sul · ERS-040 km 64",
+          "via": "ERS-040 km 64",
+          "entry": 47945,
+          "exit": 34640,
+          "total": 82585,
+          "entry_speed_kmh": 60,
+          "exit_speed_kmh": 67,
+          "entry_status": "Congestionado",
+          "exit_status": "Congestionado"
+        },
+        {
+          "local": "Terra de Areia · ERS-486 km 37",
+          "via": "ERS-486 km 37",
+          "entry": 64106,
+          "exit": 40290,
+          "total": 104396,
+          "entry_speed_kmh": 66,
+          "exit_speed_kmh": 68,
+          "entry_status": "Congestionado",
+          "exit_status": "Lento"
+        },
+        {
+          "local": "Maquiné · ERS-407 km 0",
+          "via": "ERS-407 km 0",
+          "entry": 48712,
+          "exit": 33999,
+          "total": 82711,
+          "entry_speed_kmh": 57,
+          "exit_speed_kmh": 68,
+          "entry_status": "Parado",
+          "exit_status": "Congestionado"
+        }
+      ],
+      "source_window": {
+        "source": "/api/agora",
+        "reference_date": "2026-12-31",
+        "label": "das 12:30 às 13:16",
+        "source_clock": "13:16",
+        "waze_read_clock": "13:16",
+        "minutes": 46.5,
+        "raw_sha256": "441306dc17d47929030342b0935a00f1ecdb6312dbda7e4d8181ce38604e1e66",
+        "key": "[\"2026-12-31\",\"das 12:30 às 13:16\",\"13:16\"]",
+        "timezone_verified": false,
+        "comparable_to_metricas_ultima_hora": false,
+        "points": [
+          {
+            "local": "Tramandaí · ERS-030 km 90",
+            "via": "ERS-030 km 90",
+            "entry": 973,
+            "exit": 404,
+            "entry_speed_kmh": 65.1,
+            "exit_speed_kmh": 71,
+            "entry_route_label": "ERS-030 | OSÓRIO -> TRAMANDAÍ | LITORAL NORTE",
+            "exit_route_label": "ERS-030 | TRAMANDAÍ -> OSÓRIO | LITORAL NORTE",
+            "entry_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.894870,-50.284873&destination=-30.001949,-50.173504&waypoints=-29.915954,-50.268712%7C-29.974053,-50.224225%7C-29.981586,-50.201956",
+            "exit_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.005493,-50.167405&destination=-29.894491,-50.283105&waypoints=-29.986701,-50.195390%7C-29.966476,-50.229682%7C-29.917384,-50.268070"
+          },
+          {
+            "local": "Osório · ERS-389 km 01",
+            "via": "ERS-389 km 01",
+            "entry": 820,
+            "exit": 309,
+            "entry_speed_kmh": 73.1,
+            "exit_speed_kmh": 71.2,
+            "entry_route_label": "ERS-389 | IMBÉ -> OSÓRIO | LITORAL NORTE",
+            "exit_route_label": "ERS-389 | OSÓRIO-> IMBÉ | LITORAL NORTE",
+            "entry_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.871248,-50.088534&destination=-29.910904,-50.257636&waypoints=-29.871371,-50.130858%7C-29.882181,-50.187082%7C-29.893248,-50.229702",
+            "exit_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.910965,-50.258048&destination=-29.873782,-50.090549&waypoints=-29.892846,-50.229445%7C-29.882181,-50.187082%7C-29.871329,-50.131748"
+          },
+          {
+            "local": "Capivari do Sul · ERS-040 km 64",
+            "via": "ERS-040 km 64",
+            "entry": 635,
+            "exit": 140,
+            "entry_speed_kmh": 41.6,
+            "exit_speed_kmh": 69.4,
+            "entry_route_label": "ERS-040 | VIAMÃO -> CAPIVARI DO SUL | LITORAL NORTE",
+            "exit_route_label": "ERS-040 | CAPIVARI DO SUL -> VIAMÃO | LITORAL NORTE",
+            "entry_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.090247,-51.011528&destination=-30.146487,-50.521043&waypoints=-30.132384,-50.919873%7C-30.135395,-50.857328%7C-30.114108,-50.793738",
+            "exit_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-30.146425,-50.521722&destination=-30.090156,-51.012091&waypoints=-30.114108,-50.793738%7C-30.135554,-50.857726%7C-30.130047,-50.922964"
+          },
+          {
+            "local": "Terra de Areia · ERS-486 km 37",
+            "via": "ERS-486 km 37",
+            "entry": 365,
+            "exit": 141,
+            "entry_speed_kmh": 66.5,
+            "exit_speed_kmh": 66.5,
+            "entry_route_label": "ERS-486 | ITATI -> TERRA DE AREIA  | LITORAL NORTE",
+            "exit_route_label": "ERS-486 | TERRA DE AREIA -> ITATI | LITORAL NORTE",
+            "entry_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.503539,-50.108326&destination=-29.616323,-49.960354&waypoints=-29.544627,-50.082878%7C-29.567233,-50.048310%7C-29.591205,-50.028499",
+            "exit_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.616580,-49.959524&destination=-29.501822,-50.108339&waypoints=-29.591205,-50.028499%7C-29.567233,-50.048310%7C-29.542531,-50.084053"
+          },
+          {
+            "local": "Maquiné · ERS-407 km 0",
+            "via": "ERS-407 km 0",
+            "entry": 329,
+            "exit": 165,
+            "entry_speed_kmh": 57.8,
+            "exit_speed_kmh": 69.1,
+            "entry_route_label": "ERS-407 | MORRO ALTO -> XANGRI-LÁ | LITORAL NORTE",
+            "exit_route_label": "ERS-407 | XANGRI-LÁ -> MORRO ALTO | LITORAL NORTE",
+            "entry_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.777564,-50.173004&destination=-29.771467,-50.058216&waypoints=-29.775866,-50.148618%7C-29.768613,-50.109642%7C-29.772306,-50.089241",
+            "exit_route_url": "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=-29.771455,-50.058450&destination=-29.777628,-50.173161&waypoints=-29.772306,-50.089241%7C-29.768724,-50.109512%7C-29.775866,-50.148618"
+          }
+        ]
+      },
+      "current_window": {
+        "start": "das 12:30 às 13:16",
+        "entry": 3122,
+        "exit": 1159,
+        "total": 4281
       }
     }
   ]
